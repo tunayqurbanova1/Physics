@@ -92,7 +92,7 @@ function renderDetail(){
 function renderAdmin(){
  const p=$('admin');if(!isAdmin){p.hidden=true;return}
  p.hidden=false;
- const row=(tb,x,keys)=>'<form data-tb="'+tb+'" data-id="'+esc(x.id||'')+'">'+keys.map(([k,l])=>'<input name="'+k+'" value="'+esc(x[k]||'')+'" placeholder="'+l+'" aria-label="'+l+'" required>').join('')+'<button type="submit">'+(x.id?'Yadda saxla':'Əlavə et')+'</button>'+(x.id?'<button type="button" data-delete="'+tb+'" data-id="'+esc(x.id)+'">Sil</button>':'')+'</form>';
+ const row=(tb,x,keys)=>'<form data-tb="'+tb+'" data-id="'+esc(x.id||'')+'">'+(x.topic_id?'<input type="hidden" name="topic_id" value="'+esc(x.topic_id)+'">':'')+keys.map(([k,l])=>'<input name="'+k+'" value="'+esc(x[k]||'')+'" placeholder="'+l+'" aria-label="'+l+'" required>').join('')+'<button type="submit">'+(x.id?'Yadda saxla':'Əlavə et')+'</button>'+(x.id?'<button type="button" data-delete="'+tb+'" data-id="'+esc(x.id)+'">Sil</button>':'')+'</form>';
  p.innerHTML='<div class="adminbox"><div class="kicker">İDARƏETMƏ</div><h2>Admin paneli</h2><p style="color:var(--muted)">Mövzuları və düsturları buradan idarə et.</p><h3>Yeni mövzu</h3>'+row('topics',{},[['name','Mövzunun adı']])+T.map(t=>'<details><summary>'+esc(t.name)+'</summary>'+row('topics',t,[['name','Mövzunun adı']])+'<h3>Düsturlar</h3>'+F.filter(f=>String(f.topic_id)===String(t.id)).map(f=>row('formulas',f,[['formula','Düstur'],['name','Adı'],['note','İzah']])).join('')+row('formulas',{topic_id:t.id},[['formula','Düstur'],['name','Adı'],['note','İzah']])+'</details>').join('')+'</div>';
 }
 async function load(){
@@ -133,7 +133,7 @@ $('q').addEventListener('input',()=>{if(selected===null)renderCatalog();else ren
 $('closeAuth').addEventListener('click',closeAuth);
 $('auth').addEventListener('click',ev=>{if(ev.target===$('auth'))closeAuth()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeAuth()});
-db.auth.onAuthStateChange((event,session)=>{user=session?.user||null;setTimeout(()=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;openAuth('login');renderAuth()}if(event!=='TOKEN_REFRESHED')load()},0)});
+db.auth.onAuthStateChange((event,session)=>{user=session?.user||null;setTimeout(()=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;renderAuth();$('auth').classList.add('open')}if(event!=='TOKEN_REFRESHED')load()},0)});
 load();
 </script>
 </body>
