@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fizika dərsləri</title>
+<title>Physics — Fizikanı izahla öyrən</title>
+<meta name="description" content="Fizika mövzularını, düsturları və video izahları Azərbaycan dilində öyrən.">
 <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
 <style>
+:root{scroll-behavior:smooth}::selection{background:var(--acc);color:#fff}body{background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 42%),var(--bg)}header{padding-top:36px}header h1{letter-spacing:-.045em;line-height:1.12;max-width:720px}header>p{color:var(--mut);font-size:1.08rem;margin:12px 0 22px}header input{min-height:50px;border-radius:14px;padding:12px 16px;box-shadow:0 8px 30px #10233b0c}nav{gap:10px;margin:20px 0 12px}button{border-radius:12px;padding:10px 15px;transition:transform .18s ease,border-color .18s ease,background .18s ease}button:hover{transform:translateY(-1px);border-color:var(--acc)}button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 10%,var(--card))}section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);margin:24px 0 34px;box-shadow:0 16px 45px #10233b0b}h2{border:0;font-size:1.65rem;letter-spacing:-.025em;margin:0 0 18px;padding:0} .video{border:0;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 13%,var(--card)),var(--card));margin:18px 0 24px}.f{grid-template-columns:minmax(130px,230px) 1fr;gap:20px;padding:18px 0}.f b{font-size:clamp(1.25rem,2.7vw,1.8rem);overflow-wrap:anywhere}.f span{line-height:1.7}.f button{margin:8px 0 0 8px;font-size:.88rem;padding:6px 10px}#auth p{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--mut)}#admin{max-width:900px;margin:0 auto 60px;padding:20px}details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}summary{font-weight:600}form.row{align-items:center}form.row input{min-width:120px}#lf{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}#lf input{max-width:100%;margin:5px 0}main>p{padding:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--mut)}
+
 :root{--bg:#f3f6f8;--card:#fff;--ink:#14233b;--mut:#56657a;--line:#cfd9e3;--acc:#1d5fd1;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#101a2b;--card:#17243a;--ink:#e8eef7;--mut:#9fb0c6;--line:#2c3d58;--acc:#7fb0ff;color-scheme:dark}}
 *{box-sizing:border-box}
@@ -95,7 +98,7 @@ document.addEventListener('submit',async ev=>{
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.t!==undefined){secili=+d.t;$('q').value='';goster()}
-  if(d.fav){const id=+d.fav;if(xeta(await(fav.has(id)?db.from('favorites').delete().eq('formula_id',id):db.from('favorites').insert({formula_id:id})))){fav.has(id)?fav.delete(id):fav.add(id);goster()}}
+  if(d.fav){const id=+d.fav;if(xeta(await(fav.has(id)?db.from('favorites').delete().eq('formula_id',id):db.from('favorites').insert({user_id:user.id,formula_id:id})))){fav.has(id)?fav.delete(id):fav.add(id);goster()}}
   if(d.a==='cix')await db.auth.signOut();
   if(d.a==='panel')$('admin').hidden=!$('admin').hidden;
   if(d.a==='unut'){const m=$('em').value;if(!m)return alert('Əvvəlcə emailinizi yazın.');if(xeta(await db.auth.resetPasswordForEmail(m,{redirectTo:location.href.split('#')[0]})))alert('Bərpa linki emailə göndərildi.')}
