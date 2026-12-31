@@ -29,6 +29,35 @@ h2{border-bottom:2px solid var(--ink);padding-bottom:6px}
 .f strong{display:block;color:var(--ink)}
 @media(max-width:520px){.f{grid-template-columns:1fr;gap:2px}}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.row input{flex:1 1 140px;width:auto}#lf input{max-width:320px;margin:0 6px 6px 0}summary{cursor:pointer;padding:8px 0}
+
+:root{scroll-behavior:smooth}
+::selection{background:var(--acc);color:#fff}
+body{background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 42%),var(--bg)}
+header{padding-top:36px}
+header h1{letter-spacing:-.045em;line-height:1.12;max-width:720px}
+header>p{color:var(--mut);font-size:1.08rem;margin:12px 0 22px}
+header input{min-height:50px;border-radius:14px;padding:12px 16px;box-shadow:0 8px 30px #10233b0c}
+nav{gap:10px;margin:20px 0 12px}
+button{border-radius:12px;padding:10px 15px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+button:hover{transform:translateY(-1px);border-color:var(--acc)}
+button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);margin:24px 0 34px;box-shadow:0 16px 45px #10233b0b}
+h2{border:0;font-size:1.65rem;letter-spacing:-.025em;margin:0 0 18px;padding:0}
+.video{border:0;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 13%,var(--card)),var(--card));margin:18px 0 24px}
+.f{grid-template-columns:minmax(130px,230px) 1fr;gap:20px;padding:18px 0}
+.f b{font-size:clamp(1.25rem,2.7vw,1.8rem);overflow-wrap:anywhere}
+.f span{line-height:1.7}
+.f button{margin:8px 0 0 8px;font-size:.88rem;padding:6px 10px}
+#auth p{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--mut)}
+#admin{max-width:900px;margin:0 auto 60px;padding:20px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+summary{font-weight:600}
+form.row{align-items:center}
+form.row input{min-width:120px}
+#lf{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+#lf input{max-width:100%;margin:5px 0}
+main>p{padding:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--mut)}
+@media(max-width:520px){header h1{font-size:2rem}.f{grid-template-columns:1fr;gap:6px}}
 </style>
 </head>
 <body>
