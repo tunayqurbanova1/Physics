@@ -59,13 +59,37 @@ footer{border-top:1px solid var(--line);padding:28px 0 38px;color:#6f7e9b;font-s
 
 /* Physics notation dictionary */
 .symbol-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.symbol-card{position:relative;overflow:hidden;padding:17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#14213a,#0c1527);min-width:0}.symbol-card:before{content:'';position:absolute;width:90px;height:90px;right:-35px;top:-42px;border-radius:50%;background:#7896ff13}.symbol-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}.symbol-glyph{display:grid;place-items:center;min-width:58px;height:58px;padding:5px;border-radius:15px;background:linear-gradient(145deg,#7896ff28,#5ce1d216);border:1px solid #8ba4ff35;color:#b6c7ff;font:600 30px 'Space Grotesk';text-shadow:0 0 20px #829bff55}.symbol-name{font-weight:800;font-size:14px}.symbol-say{font-size:12px;color:#69ddcf;margin-top:3px}.symbol-meaning{font-size:13px;color:#d2def2;line-height:1.65}.symbol-example{font-size:11px;color:var(--muted);margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}.symbol-group{grid-column:1/-1;font:700 12px 'Space Grotesk';letter-spacing:.13em;color:#91aaff;padding:8px 2px 0}.symbol-count{font-size:11px;color:var(--muted);margin-top:12px}@media(max-width:850px){.symbol-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.symbol-legend{grid-template-columns:1fr}.symbol-card{padding:15px}}
+
+/* PHYSICA identity, theme gallery and cinematic entrance */
+:root{--theme-accent:#20dce4;--theme-accent2:#a044ff;--theme-glow:rgba(32,220,228,.16)}
+body:before{background:radial-gradient(ellipse at 12% 4%,var(--theme-glow),transparent 36%),radial-gradient(ellipse at 90% 32%,color-mix(in srgb,var(--theme-accent2) 13%,transparent),transparent 32%),linear-gradient(180deg,var(--bg),var(--panel) 65%,var(--bg));transition:background .5s ease}
+.brand{gap:10px}.brandmark{width:46px;height:46px;border-radius:13px;background:transparent;box-shadow:none;display:grid;place-items:center;overflow:visible}
+.physica-logo{width:100%;height:100%;display:block;filter:drop-shadow(0 0 9px var(--theme-glow));animation:logoFloat 5s ease-in-out infinite}
+.footbrand{display:flex;align-items:center;gap:9px}.footbrand .physica-logo{width:32px;height:32px}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.theme-picker{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 10px;font:600 12px 'DM Sans';max-width:156px;outline:none}
+.theme-picker:focus{border-color:var(--theme-accent)}
+#introSplash{position:fixed;inset:0;z-index:1000;background:#050812;display:grid;place-items:center;transition:opacity .65s ease,visibility .65s ease}
+#introSplash.done{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{text-align:center;animation:introRise 1s cubic-bezier(.2,.8,.2,1) both}
+.intro-inner .physica-logo{width:min(190px,42vw);height:auto;margin:auto;filter:drop-shadow(0 0 28px #22dbe8aa)}
+.intro-word{font:700 clamp(23px,5vw,34px) 'Space Grotesk';letter-spacing:.28em;margin-top:12px;background:linear-gradient(90deg,#20dce4,#648eff,#bd39f4);background-clip:text;-webkit-background-clip:text;color:transparent}
+.intro-sub{font-size:10px;letter-spacing:.3em;color:#8293b5;margin-top:8px}
+@keyframes introRise{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+body.ready .hero,body.ready .stats,body.ready .catalog{animation:contentReveal .8s ease both}
+@keyframes contentReveal{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.theme-picker{max-width:125px;padding:8px 5px}.top-actions{gap:6px}}
+@media(max-width:560px){.brandmark{width:38px;height:38px}.theme-picker{max-width:112px;font-size:10px}.top-actions{gap:5px}.top-actions .primary{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
+<div id="introSplash" aria-hidden="true"><div class="intro-inner"><svg class="physica-logo" viewBox="0 0 120 120" role="img" aria-label="PHYSICA atom loqosu"><defs><linearGradient id="plg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18e5e7"/><stop offset=".55" stop-color="#478cff"/><stop offset="1" stop-color="#bd39f4"/></linearGradient><filter id="plglow"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M60 5 91 23 108 33 108 87 60 115 12 87 12 33 29 23" fill="none" stroke="url(#plg)" stroke-width="3.5" stroke-linejoin="round"/><g fill="none" stroke="url(#plg)" stroke-width="2.8" filter="url(#plglow)"><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(28 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(-28 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(90 60 60)"/></g><circle cx="60" cy="60" r="8" fill="url(#plg)" filter="url(#plglow)"/><circle cx="87" cy="43" r="4" fill="#b74cff"/><circle cx="34" cy="81" r="3.5" fill="#19dce6"/></svg><div class="intro-word">PHYSICA</div><div class="intro-sub">ELMİN SƏRHƏDLƏRİNİ KƏŞF ET</div></div></div>
 <header class="topbar"><div class="wrap topinner">
-<a class="brand" href="#"><span class="brandmark">∑</span> PHYSICA</a>
+<a class="brand" href="#" aria-label="PHYSICA ana səhifə"><span class="brandmark"><svg class="physica-logo" viewBox="0 0 120 120" role="img" aria-label="PHYSICA atom loqosu"><defs><linearGradient id="plg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18e5e7"/><stop offset=".55" stop-color="#478cff"/><stop offset="1" stop-color="#bd39f4"/></linearGradient><filter id="plglow"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M60 5 91 23 108 33 108 87 60 115 12 87 12 33 29 23" fill="none" stroke="url(#plg)" stroke-width="3.5" stroke-linejoin="round"/><g fill="none" stroke="url(#plg)" stroke-width="2.8" filter="url(#plglow)"><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(28 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(-28 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(90 60 60)"/></g><circle cx="60" cy="60" r="8" fill="url(#plg)" filter="url(#plglow)"/><circle cx="87" cy="43" r="4" fill="#b74cff"/><circle cx="34" cy="81" r="3.5" fill="#19dce6"/></svg></span> PHYSICA</a>
 <nav class="navlinks" id="mainTabs" aria-label="Əsas bölmələr"><button type="button" class="active" data-page="home">Ana səhifə</button><button type="button" data-page="learn">Öyrən</button><button type="button" data-page="formulas">Formullar</button><button type="button" data-page="symbols">İşarələr</button><button type="button" data-page="questions">Suallar</button><button type="button" data-page="lab">Laboratoriya</button><button type="button" data-page="admin" id="adminNav" hidden>Admin paneli</button></nav>
-<div class="top-actions" id="topActions"><button class="ghost" data-open-auth="login">Daxil ol</button><button class="primary" data-open-auth="register">Başla <span>↗</span></button></div>
+<div class="top-actions" id="topActions"><select class="theme-picker" id="themePicker" aria-label="Sayt mövzusu" title="45 rəng mövzusu"><option value="0">🎨 Mövzular · 45</option></select><button class="ghost" data-open-auth="login">Daxil ol</button><button class="primary" data-open-auth="register">Başla <span>↗</span></button></div>
 </div></header>
 <div class="wrap">
 <div class="page-view" id="homePage" data-page-view="home"><section class="hero" id="about">
@@ -84,11 +108,38 @@ footer{border-top:1px solid var(--line);padding:28px 0 38px;color:#6f7e9b;font-s
 <div class="page-view" id="questionsPage" data-page-view="questions" hidden><section class="catalog"><div class="section-head"><div><div class="kicker">YOXLAMA VƏ MƏŞQ · <span id="questionTotal">232</span> SUAL</div><h2>Sual bankı</h2><p>29 mövzu üzrə testlər, qarışıq sınaq, dərhal cavab yoxlaması və izahlı həllər.</p></div><div class="question-tools"><label class="searchbox"><span>⌕</span><input id="questionQ" type="search" placeholder="Mövzu, sual və ya düstur axtar..." aria-label="Sual axtar"></label><button class="primary" type="button" data-quiz-mixed>Qarışıq sınaq · 20 sual ↗</button></div></div><div id="questionLibrary" class="topic-grid"></div><div id="quizStage" hidden></div></section></div>
 <div class="page-view" id="labPage" data-page-view="lab" hidden><section class="catalog"><div class="section-head"><div><div class="kicker">PHYSICA INTERACTIVE LAB</div><h2>Mexanika laboratoriyası</h2><p>Parametrləri dəyiş və fiziki nəticənin necə dəyişdiyini canlı izlə.</p></div></div><div id="mechanicsLab"></div></section></div>
 <div class="page-view" id="adminPage" data-page-view="admin" hidden><section id="admin" hidden></section></div>
-<footer><div class="footerinner"><div class="footbrand">∑ PHYSICA</div><div>Fizika — sual verməkdən qorxma, kəşf etməyə başla.</div><div>© 2026 Physica</div></div></footer>
+<footer><div class="footerinner"><div class="footbrand"><svg class="physica-logo" viewBox="0 0 120 120" role="img" aria-label="PHYSICA atom loqosu"><defs><linearGradient id="plg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18e5e7"/><stop offset=".55" stop-color="#478cff"/><stop offset="1" stop-color="#bd39f4"/></linearGradient><filter id="plglow"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M60 5 91 23 108 33 108 87 60 115 12 87 12 33 29 23" fill="none" stroke="url(#plg)" stroke-width="3.5" stroke-linejoin="round"/><g fill="none" stroke="url(#plg)" stroke-width="2.8" filter="url(#plglow)"><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(28 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(-28 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="17" transform="rotate(90 60 60)"/></g><circle cx="60" cy="60" r="8" fill="url(#plg)" filter="url(#plglow)"/><circle cx="87" cy="43" r="4" fill="#b74cff"/><circle cx="34" cy="81" r="3.5" fill="#19dce6"/></svg> PHYSICA</div><div>Fizika — sual verməkdən qorxma, kəşf etməyə başla.</div><div>© 2026 Physica</div></div></footer>
 </div>
 <div id="auth" role="dialog" aria-modal="true" aria-label="Hesab pəncərəsi"><div class="auth-card"><button class="close-auth" id="closeAuth" aria-label="Bağla">×</button><div id="authBody"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
+
+const physicaThemes=[
+['Arktika','20dce4','648eff'],['Okean','19b9d5','315ee8'],['Bənövşə','a78bfa','6d54d9'],['Lavanda','c084fc','8b5cf6'],['Gün batımı','fb7185','f97316'],['Şaftalı','fb9a79','e9a0b9'],['Qızılgül','f472b6','a855f7'],['Albalı','fb7185','be123c'],['Safir','60a5fa','2563eb'],['Zümrüd','34d399','0f9f83'],['Nanə','5eead4','2dd4bf'],['Meşə','4ade80','15803d'],['Limon','d9f99d','84cc16'],['Günəş','facc15','f97316'],['Kəhrəba','fbbf24','d97706'],['Mis','fb923c','b45309'],['Gümüş','cbd5e1','64748b'],['Ay işığı','a5b4fc','64748b'],['Neon','a3e635','22d3ee'],['Kiber','22d3ee','e879f9'],['Galaktika','818cf8','d946ef'],['Aurora','2dd4bf','a78bfa'],['Buz','bae6fd','38bdf8'],['Saf ağ','e2e8f0','94a3b8'],['Qara almaz','94a3b8','475569'],['Mavi polad','7dd3fc','64748b'],['Mor','d8b4fe','9333ea'],['Magenta','f0abfc','c026d3'],['Korall','fda4af','fb7185'],['Şərab','e879a9','9d174d'],['Firuzə','2dd4bf','0e7490'],['Tropik','4ade80','06b6d4'],['Səhrə','fcd34d','c2410c'],['Sakura','fbcfe8','f472b6'],['Orxideya','e879f9','7c3aed'],['Bənövşəyi gecə','a78bfa','4338ca'],['Elektrik mavi','38bdf8','4f46e5'],['Qrafit','94a3b8','334155'],['Bürünc','d6a56d','9a5b32'],['Şampan','f5d0a9','c08457'],['Mərmər','a5f3fc','a5b4fc'],['Alov','f97316','dc2626'],['Bahar','86efac','14b8a6'],['Dərin kosmos','6366f1','a855f7'],['Prizma','22d3ee','ec4899']
+];
+function setPhysicaTheme(index){
+ const t=physicaThemes[index]||physicaThemes[0],a='#'+t[1],b='#'+t[2];
+ document.documentElement.style.setProperty('--theme-accent',a);
+ document.documentElement.style.setProperty('--theme-accent2',b);
+ document.documentElement.style.setProperty('--theme-glow',a+'2b');
+ document.documentElement.style.setProperty('--blue',a);
+ document.documentElement.style.setProperty('--cyan',a);
+ document.documentElement.style.setProperty('--purple',b);
+ document.documentElement.style.setProperty('--theme-index',index);
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',a);
+ try{localStorage.setItem('physica-theme',String(index))}catch{}
+ const picker=document.getElementById('themePicker');if(picker)picker.value=String(index);
+}
+(function initPhysicaLook(){
+ const picker=document.getElementById('themePicker');
+ if(picker){physicaThemes.forEach((t,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+t[0];picker.appendChild(o)});picker.addEventListener('change',()=>setPhysicaTheme(Number(picker.value)))}
+ let saved=0;try{saved=Number(localStorage.getItem('physica-theme')||0)}catch{}
+ setPhysicaTheme(Number.isInteger(saved)&&saved>=0&&saved<physicaThemes.length?saved:0);
+ const splash=document.getElementById('introSplash');
+ const finish=()=>{splash?.classList.add('done');document.body.classList.add('ready')};
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)finish();else setTimeout(finish,1550);
+})();
+
 const db=supabase.createClient('https://euntvfhatqetnlsffafr.supabase.co','sb_publishable_ppOMOXfyoTVGsvSXHzwWAQ_aAkDa026');
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), low=s=>String(s??'').toLocaleLowerCase('az');
 let T=[],F=[],L=[],fav=new Set(),user=null,isAdmin=false,selected=null,authMode='login',recoveryMode=false,lessonLevel='abituriyent';
