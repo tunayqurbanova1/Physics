@@ -3,170 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Physics — Fizikanı izahla öyrən</title>
-<meta name="description" content="Fizika mövzularını, düsturları və video izahları Azərbaycan dilində öyrən.">
-<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080d1b">
+<title>PHYSICA — Elmin sərhədlərini kəşf et</title>
+<meta name="description" content="Fizikanı interaktiv, vizual və anlaşılan şəkildə öyrən.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6f8;--card:#fff;--ink:#14233b;--mut:#56657a;--line:#cfd9e3;--acc:#1d5fd1;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#101a2b;--card:#17243a;--ink:#e8eef7;--mut:#9fb0c6;--line:#2c3d58;--acc:#7fb0ff;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,system-ui,sans-serif}
-main,header{max-width:900px;margin:auto;padding:20px}
-h1,h2,.f b{font-family:Literata,Georgia,serif}
-h1{font-size:2.3rem;margin:24px 0 8px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px}
-button{cursor:pointer}
-button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
-input{width:100%}
-section{margin-bottom:44px}
-h2{border-bottom:2px solid var(--ink);padding-bottom:6px}
-.video{aspect-ratio:16/9;background:var(--card);border:1px dashed var(--line);display:grid;place-items:center;color:var(--mut);margin-bottom:16px}
-.video iframe{width:100%;height:100%;border:0}
-.f{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.f b{font-size:1.5rem;color:var(--acc)}
-.f span{color:var(--mut)}
-.f strong{display:block;color:var(--ink)}
-@media(max-width:520px){.f{grid-template-columns:1fr;gap:2px}}
-.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.row input{flex:1 1 140px;width:auto}#lf input{max-width:320px;margin:0 6px 6px 0}summary{cursor:pointer;padding:8px 0}
-
-:root{scroll-behavior:smooth}
-::selection{background:var(--acc);color:#fff}
-body{background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 42%),var(--bg)}
-header{padding-top:36px}
-header h1{letter-spacing:-.045em;line-height:1.12;max-width:720px}
-header>p{color:var(--mut);font-size:1.08rem;margin:12px 0 22px}
-header input{min-height:50px;border-radius:14px;padding:12px 16px;box-shadow:0 8px 30px #10233b0c}
-nav{gap:10px;margin:20px 0 12px}
-button{border-radius:12px;padding:10px 15px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
-button:hover{transform:translateY(-1px);border-color:var(--acc)}
-button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 10%,var(--card))}
-section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);margin:24px 0 34px;box-shadow:0 16px 45px #10233b0b}
-h2{border:0;font-size:1.65rem;letter-spacing:-.025em;margin:0 0 18px;padding:0}
-.video{border:0;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 13%,var(--card)),var(--card));margin:18px 0 24px}
-.f{grid-template-columns:minmax(130px,230px) 1fr;gap:20px;padding:18px 0}
-.f b{font-size:clamp(1.25rem,2.7vw,1.8rem);overflow-wrap:anywhere}
-.f span{line-height:1.7}
-.f button{margin:8px 0 0 8px;font-size:.88rem;padding:6px 10px}
-#auth p{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--mut)}
-#admin{max-width:900px;margin:0 auto 60px;padding:20px}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
-summary{font-weight:600}
-form.row{align-items:center}
-form.row input{min-width:120px}
-#lf{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
-#lf input{max-width:100%;margin:5px 0}
-main>p{padding:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--mut)}
-@media(max-width:520px){header h1{font-size:2rem}.f{grid-template-columns:1fr;gap:6px}}
+:root{--bg:#080d1b;--panel:#10182a;--panel2:#141f35;--line:rgba(164,185,225,.13);--text:#f2f6ff;--muted:#91a0bc;--blue:#6c8cff;--cyan:#5ce1d2;--purple:#a78bfa;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 12% 4%,rgba(69,103,214,.17),transparent 34%),radial-gradient(ellipse at 90% 32%,rgba(72,211,196,.08),transparent 30%),linear-gradient(180deg,#080d1b,#0a1020 65%,#080d1b)}
+button,input{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 44px));margin:auto}
+.topbar{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:5;background:rgba(8,13,27,.78);backdrop-filter:blur(18px)}
+.topinner{display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px;font:700 19px 'Space Grotesk',sans-serif;letter-spacing:.12em}.brandmark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#648bff,#52d9d0);box-shadow:0 8px 30px #557fff44;color:#07101f;font-size:21px}
+.navlinks{display:flex;gap:28px;color:var(--muted);font-size:13px;font-weight:600}.navlinks a:hover{color:white}.top-actions{display:flex;align-items:center;gap:10px}.ghost,.primary,.userbtn{border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:rgba(255,255,255,.04);font-weight:700;font-size:13px}.primary{background:linear-gradient(110deg,#6b8cff,#6976ef);border:0;color:white;box-shadow:0 9px 26px #637eff30}.ghost:hover,.userbtn:hover{border-color:#819aff}.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.hero{padding:86px 0 66px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px;min-height:520px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#9fb4ff;background:#718eff14;border:1px solid #718eff35;border-radius:100px;padding:7px 13px;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+h1,h2,h3,p{margin-top:0}.hero h1{font:600 clamp(44px,6vw,76px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-.055em;margin:24px 0 20px;max-width:680px}.hero h1 span{background:linear-gradient(100deg,#83a3ff 12%,#61ded3 80%);background-clip:text;-webkit-background-clip:text;color:transparent}.hero-copy{color:var(--muted);font-size:17px;max-width:530px;line-height:1.8}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.hero-buttons button{padding:14px 20px}.hero-note{margin-top:24px;color:#6f7e9a;font-size:12px;display:flex;align-items:center;gap:10px}.hero-note b{color:#c9d5f1}
+.visual{height:390px;position:relative;display:grid;place-items:center;isolation:isolate}.orbital{position:absolute;width:min(360px,90%);aspect-ratio:1;border:1px solid #7896ff35;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 80px #6885ff0d,inset 0 0 70px #6885ff08}.orbital:before,.orbital:after{content:"";position:absolute;inset:28px;border:1px solid #58dacc28;border-radius:50%;transform:rotate(58deg)}.orbital:after{inset:68px;border-color:#9c83ff3a;transform:rotate(-48deg)}.core{width:148px;height:148px;border-radius:42px;background:linear-gradient(145deg,#263e76,#111d3b 60%,#172c48);border:1px solid #9ab0ff5c;display:grid;place-items:center;box-shadow:0 0 90px #5c80ff35, inset 0 0 40px #6f91ff24;transform:rotate(-9deg);z-index:2}.core svg{width:85px;filter:drop-shadow(0 0 15px #65dcd2)}.orbit-dot{position:absolute;width:17px;height:17px;border-radius:50%;background:#65e4d5;box-shadow:0 0 24px #65e4d5;z-index:3}.d1{top:54px;left:24%}.d2{right:13%;bottom:85px;width:11px;height:11px;background:#a98cff;box-shadow:0 0 24px #a98cff}.d3{left:16%;bottom:70px;width:8px;height:8px;background:#7c9bff}.float-card{position:absolute;z-index:4;padding:12px 15px;border:1px solid #9db5ef2b;border-radius:15px;background:#111c32dd;backdrop-filter:blur(12px);box-shadow:0 15px 45px #0004}.float-card small{display:block;color:#8293b4;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.float-card strong{font:600 18px 'Space Grotesk'}.fc1{top:40px;right:0}.fc2{bottom:34px;left:0}.fc2 strong{color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:4px 0 78px}.stat{padding:20px 23px;border:1px solid var(--line);background:linear-gradient(135deg,#111b30cc,#0d1527cc);border-radius:17px}.stat strong{font:600 25px 'Space Grotesk';display:block}.stat span{font-size:12px;color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}.kicker{color:var(--cyan);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.section-head h2{font:600 clamp(27px,4vw,38px)/1.15 'Space Grotesk';letter-spacing:-.04em;margin:8px 0 0}.section-head p{color:var(--muted);margin:7px 0 0;font-size:13px}
+.catalog{padding-bottom:90px}.searchbox{position:relative;width:min(310px,100%)}.searchbox input{width:100%;border:1px solid var(--line);border-radius:13px;background:#111a2c;color:white;padding:12px 15px 12px 42px;outline:none}.searchbox input:focus{border-color:#718eff}.searchbox span{position:absolute;left:15px;top:10px;color:#8294b8;font-size:17px}
+.topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.topic-card{min-height:208px;position:relative;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:21px;padding:22px;background:linear-gradient(145deg,#141f35,#0e1729);transition:.25s;display:flex;flex-direction:column;justify-content:space-between}.topic-card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-55px;top:-78px;background:var(--glow);filter:blur(2px);opacity:.16;transition:.3s}.topic-card:hover{transform:translateY(-5px);border-color:#8aa5ff70;box-shadow:0 20px 55px #0004}.topic-card:hover:before{opacity:.34;transform:scale(1.2)}.topic-top{display:flex;align-items:center;justify-content:space-between;position:relative}.topic-icon{width:47px;height:47px;border-radius:15px;display:grid;place-items:center;background:var(--tint);color:var(--glow);font-size:24px;border:1px solid color-mix(in srgb,var(--glow) 25%,transparent)}.topic-count{font-size:11px;color:#8493b0}.topic-card h3{font:600 20px 'Space Grotesk';margin:22px 0 5px;position:relative}.topic-card p{color:var(--muted);font-size:12px;margin:0;position:relative}.topic-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#a9baff;font-size:12px;font-weight:700;position:relative}.arrow{font-size:19px}
+#content{padding:0 0 90px}.backline{margin-bottom:22px}.backbtn{background:transparent;border:0;color:#9aadd1;padding:8px 0;font-weight:700}.backbtn:hover{color:white}.topic-banner{border:1px solid var(--line);border-radius:24px;padding:30px;background:radial-gradient(circle at 90% 10%,#668cff27,transparent 38%),linear-gradient(120deg,#15223b,#10182a);margin-bottom:22px}.topic-banner h2{font:600 34px 'Space Grotesk';margin:8px 0}.topic-banner p{color:var(--muted);margin:0}.formula-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.formula-card{border:1px solid var(--line);border-radius:18px;padding:21px;background:linear-gradient(145deg,#121d32,#0e1728);min-width:0}.formula-card:hover{border-color:#7896ff65}.formula-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.formula-tag{font-size:10px;color:#8da5ff;background:#748eff15;border-radius:50px;padding:5px 9px}.formula-expression{font:600 clamp(23px,3vw,32px) 'Space Grotesk';color:#8faaff;overflow-wrap:anywhere;margin:17px 0 8px}.formula-card h3{font-size:14px;margin:0 0 6px}.formula-card p{color:var(--muted);font-size:13px;margin:0;white-space:pre-wrap}.favbtn{border:1px solid var(--line);background:#ffffff08;border-radius:10px;padding:6px 9px;color:#b4c1dc;font-size:12px}.favbtn.active{color:#ffcb70;border-color:#ffcb7044;background:#ffcb7012}
+.empty{border:1px dashed #566a91;border-radius:18px;padding:34px;text-align:center;color:var(--muted);grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:28px 0 38px;color:#6f7e9b;font-size:12px}.footerinner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footbrand{font:700 14px 'Space Grotesk';letter-spacing:.12em;color:#b7c5e2}
+#auth{display:none;position:fixed;inset:0;z-index:20;background:#030713c9;backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:18px}#auth.open{display:flex}.auth-card{width:min(430px,100%);background:#111b30;border:1px solid #8ca8e83a;border-radius:23px;padding:27px;box-shadow:0 30px 100px #0009;position:relative}.auth-card h2{font:600 27px 'Space Grotesk';margin:0 0 6px}.auth-card>p{color:var(--muted);font-size:13px;margin:0 0 20px}.auth-card input{display:block;width:100%;margin:10px 0;padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:#0a1324;color:white;outline:none}.auth-card input:focus{border-color:#819cff}.auth-card .primary{width:100%;margin-top:8px;padding:13px}.auth-switch{display:flex;justify-content:space-between;align-items:center;margin-top:17px;color:var(--muted);font-size:12px}.linkbtn{border:0;background:transparent;color:#9eb2ff;font-weight:700}.close-auth{position:absolute;right:18px;top:16px;background:transparent;border:0;color:#91a0bc;font-size:22px}
+#admin{padding:0 0 60px}.adminbox{border:1px solid var(--line);border-radius:20px;padding:22px;background:#111a2c}.adminbox h2{font:600 25px 'Space Grotesk'}.adminbox details{border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0}.adminbox summary{cursor:pointer;font-weight:700}.adminbox form{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.adminbox input{min-width:130px;flex:1;background:#0a1324;color:white;border:1px solid var(--line);border-radius:9px;padding:10px}.adminbox button{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#1b2944}.adminbox button[type=submit]{background:#657fff;border:0}
+.user-pill{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#ffffff08;border-radius:13px;padding:7px 10px 7px 7px;font-size:12px;font-weight:700}.avatar{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#6d8dff,#5dd9cb);color:#081120;font-weight:800}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:65px 0 40px;gap:5px}.visual{height:330px;max-width:560px;width:100%;margin:auto}.topic-grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1180px)}.topbar{height:70px}.brand{font-size:16px}.top-actions .ghost{display:none}.hero{padding:52px 0 35px}.hero h1{font-size:46px}.hero-copy{font-size:15px}.visual{height:280px}.orbital{width:260px}.core{width:112px;height:112px;border-radius:32px}.core svg{width:65px}.fc1{right:0;top:16px}.fc2{left:0;bottom:15px}.stats{gap:8px;margin-bottom:58px}.stat{padding:13px 11px}.stat strong{font-size:20px}.stat span{font-size:10px}.section-head{align-items:flex-start;flex-direction:column}.searchbox{width:100%}.topic-grid{grid-template-columns:1fr 1fr;gap:10px}.topic-card{padding:15px;min-height:185px}.topic-card h3{font-size:16px;margin-top:16px}.topic-card p{font-size:11px}.topic-icon{width:40px;height:40px;font-size:20px}.topic-count{font-size:9px}.formula-grid{grid-template-columns:1fr}.topic-banner{padding:22px}.topic-banner h2{font-size:27px}.footerinner{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
-<header>
-<h1>Fizikanı izahla öyrən</h1>
-<p>Mövzunu seç, videoya bax, düsturu təkrarla.</p>
-<input id="q" type="search" placeholder="Düstur axtar, məsələn: təzyiq" aria-label="Düstur axtar">
-<nav id="nav"></nav>
-<div id="auth"></div>
-</header>
-<main id="main"></main>
-<main id="admin" hidden></main>
+<header class="topbar"><div class="wrap topinner">
+<a class="brand" href="#"><span class="brandmark">∑</span> PHYSICA</a>
+<nav class="navlinks"><a href="#catalog">Mövzular</a><a href="#about">Platforma</a></nav>
+<div class="top-actions" id="topActions"><button class="ghost" data-open-auth="login">Daxil ol</button><button class="primary" data-open-auth="register">Başla <span>↗</span></button></div>
+</div></header>
+<div class="wrap">
+<section class="hero" id="about">
+<div><div class="eyebrow"><i class="pulse"></i> FİZİKANI YENİDƏN KƏŞF ET</div>
+<h1>Kainatı anlamaq <span>buradan</span> başlayır.</h1>
+<p class="hero-copy">Mürəkkəb görünən fizika qanunlarını sadə izahlar, aydın düsturlar və interaktiv öyrənmə təcrübəsi ilə kəşf et.</p>
+<div class="hero-buttons"><button class="primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Öyrənməyə başla <span>→</span></button><button class="ghost" data-open-auth="register">Pulsuz hesab yarat</button></div>
+<div class="hero-note"><b>✦</b> Məktəb fizikasından daha dərinə — öz tempində öyrən.</div></div>
+<div class="visual" aria-hidden="true"><div class="orbital"></div><div class="orbit-dot d1"></div><div class="orbit-dot d2"></div><div class="orbit-dot d3"></div><div class="core"><svg viewBox="0 0 100 100" fill="none"><path d="M50 12 59 39 88 50 59 61 50 88 41 61 12 50 41 39 50 12Z" stroke="#72e8dc" stroke-width="2.4"/><circle cx="50" cy="50" r="8" fill="#72e8dc"/><path d="M18 25c17-18 47-15 63 3M20 76c17 16 44 15 61-2" stroke="#9db2ff" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="float-card fc1"><small>Fizikanın dili</small><strong>F = ma</strong></div><div class="float-card fc2"><small>Kəşf etməyə hazırsan?</small><strong>∞ İmkan</strong></div></div>
+</section>
+<section class="stats" aria-label="Platforma göstəriciləri"><div class="stat"><strong id="topicStat">—</strong><span>Fizika mövzusu</span></div><div class="stat"><strong id="formulaStat">—</strong><span>Öyrəniləcək düstur</span></div><div class="stat"><strong>24/7</strong><span>Öz tempində öyrən</span></div></section>
+<section class="catalog" id="catalog"><div class="section-head"><div><div class="kicker">BİLİYİNİ QUR</div><h2>Kəşf etməyə başla.</h2><p>Mövzunu seç, əsas anlayışları və düsturları öyrən.</p></div><label class="searchbox"><span>⌕</span><input id="q" type="search" placeholder="Mövzu və ya düstur axtar..." aria-label="Axtar"></label></div>
+<div class="topic-grid" id="topicGrid"><div class="empty">Mövzular hazırlanır...</div></div></section>
+<section id="content" hidden><div class="backline"><button class="backbtn" id="backBtn">← Bütün mövzular</button></div><div id="topicDetail"></div></section>
+<section id="admin" hidden></section>
+<footer><div class="footerinner"><div class="footbrand">∑ PHYSICA</div><div>Fizika — sual verməkdən qorxma, kəşf etməyə başla.</div><div>© 2026 Physica</div></div></footer>
+</div>
+<div id="auth" role="dialog" aria-modal="true" aria-label="Hesab pəncərəsi"><div class="auth-card"><button class="close-auth" id="closeAuth" aria-label="Bağla">×</button><div id="authBody"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const db=supabase.createClient('https://euntvfhatqetnlsffafr.supabase.co','sb_publishable_ppOMOXfyoTVGsvSXHzwWAQ_aAkDa026');
-const $=i=>document.getElementById(i);
-const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const kicik=s=>s.toLocaleLowerCase('az');
-let T=[],F=[],fav=new Set(),user=null,isAdmin=false,secili=null,recoveryMode=false,registerMode=false;
-function xeta(r){if(r.error)alert('Xəta: '+r.error.message);return !r.error}
-async function yukle(){
-  // Giriş/qeydiyyat forması mövzu və düstur sorğularından asılı olmayaraq dərhal göstərilsin.
-  hesab();
-  const [t,f]=await Promise.all([db.from('topics').select('*').order('id'),db.from('formulas').select('*').order('id')]);
-  if(!xeta(t)||!xeta(f))return;
-  T=t.data;F=f.data;fav=new Set();isAdmin=false;
-  if(user){
-    const [a,v]=await Promise.all([db.from('admins').select('user_id').eq('user_id',user.id),db.from('favorites').select('formula_id').eq('user_id',user.id)]);
-    isAdmin=!!a.data?.length;fav=new Set((v.data||[]).map(x=>x.formula_id));
-  }
-  if(!T.some(x=>x.id===secili))secili=T[0]?.id;
-  hesab();goster();panel();
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), low=s=>String(s??'').toLocaleLowerCase('az');
+let T=[],F=[],fav=new Set(),user=null,isAdmin=false,selected=null,authMode='login',recoveryMode=false;
+const palettes=[['#7d9cff','#7d9cff20','✧','Hərəkət və qüvvə'],['#5edfd1','#5edfd120','◉','Enerji və qarşılıqlı təsir'],['#b28cff','#b28cff20','⌁','Təbiətin qanunları'],['#ffbd78','#ffbd7820','☼','İşıq və dalğalar'],['#f18fb7','#f18fb720','◇','Maddənin quruluşu'],['#79c5ff','#79c5ff20','⌬','Elektrik və maqnetizm']];
+function error(r){if(r?.error){alert('Xəta: '+r.error.message);return true}return false}
+function iconFor(i){return palettes[i%palettes.length]}
+function renderAuth(){
+ const box=$('authBody');
+ if(user&&!recoveryMode){box.innerHTML='<div class="eyebrow"><i class="pulse"></i> HESABIN</div><h2>Yenidən xoş gəldin!</h2><p>Hesabın aktivdir. Öyrənməyə davam et.</p><div class="user-pill"><span class="avatar">'+esc((user.user_metadata?.username||'U').slice(0,1).toUpperCase())+'</span>'+esc(user.user_metadata?.username||'İstifadəçi')+'</div><button class="primary" style="width:100%;margin-top:18px" id="closeAccount">Davam et</button><button class="ghost" style="width:100%;margin-top:9px" id="logoutBtn">Çıxış et</button>';return}
+ if(recoveryMode){box.innerHTML='<h2>Yeni şifrə</h2><p>Hesabın üçün yeni şifrə təyin et.</p><form id="resetForm"><input id="newpw" type="password" minlength="8" placeholder="Yeni şifrə" required><input id="newpw2" type="password" minlength="8" placeholder="Şifrəni təkrar yaz" required><button class="primary">Şifrəni yenilə</button></form>';return}
+ const reg=authMode==='register';
+ box.innerHTML='<div class="eyebrow"><i class="pulse"></i> PHYSICA HESABI</div><h2>'+(reg?'Öyrənməyə qoşul.':'Xoş gəlmisən.')+'</h2><p>'+(reg?'Bir hesab yarat və öz öyrənmə yoluna başla.':'Davam etmək üçün hesabına daxil ol.')+'</p><form id="authForm"><input id="username" autocomplete="username" placeholder="Username" minlength="3" maxlength="24" required><input id="password" type="password" autocomplete="'+(reg?'new-password':'current-password')+'" placeholder="Şifrə'+(reg?' (ən azı 8 simvol)':'')+'" minlength="'+(reg?'8':'1')+'" required><button class="primary">'+(reg?'Hesab yarat':'Daxil ol')+' →</button></form><div class="auth-switch"><span>'+(reg?'Artıq hesabın var?':'Hesabın yoxdur?')+'</span><button class="linkbtn" id="switchAuth">'+(reg?'Daxil ol':'Qeydiyyatdan keç')+'</button></div>';
 }
-function hesab(){
-  if(recoveryMode){
-    $('auth').innerHTML=`<form id="resetForm"><h2>Yeni şifrə təyin et</h2><input id="newpw" type="password" minlength="6" autocomplete="new-password" placeholder="Yeni şifrə (ən azı 6 simvol)" required><input id="newpw2" type="password" minlength="6" autocomplete="new-password" placeholder="Yeni şifrəni təkrar yaz" required><p><button type="submit">Şifrəni yenilə</button></p></form>`;
-    return;
-  }
-  $('auth').innerHTML=user?`<p>${e(user.user_metadata?.username||user.email?.split('@')[0]||'İstifadəçi')} <button data-a="cix">Çıxış</button> ${isAdmin?'<button data-a="panel">Admin panel</button>':''}</p>`
-  :registerMode
-    ? `<form id="lf"><h3>Qeydiyyat</h3><input type="text" id="em" placeholder="Yeni username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" required><input type="password" id="pw" placeholder="Şifrə (ən azı 8 simvol)" autocomplete="new-password" minlength="8" required><p><button value="up">Hesab yarat</button> <button type="button" data-a="regcancel">Geri</button></p></form>`
-    : `<form id="lf"><input type="text" id="em" placeholder="Username" autocomplete="username" required><input type="password" id="pw" placeholder="Şifrə" autocomplete="current-password" required><p><button value="in">Daxil ol</button> <button type="button" data-a="reg">Qeydiyyatdan keç</button></p></form>`;
+function openAuth(mode){authMode=mode||'login';recoveryMode=false;renderAuth();$('auth').classList.add('open')}
+function closeAuth(){$('auth').classList.remove('open')}
+function renderTop(){const a=$('topActions');if(!user){a.innerHTML='<button class="ghost" data-open-auth="login">Daxil ol</button><button class="primary" data-open-auth="register">Başla ↗</button>';return}a.innerHTML='<button class="userbtn" id="accountBtn"><span class="avatar">'+esc((user.user_metadata?.username||'U').slice(0,1).toUpperCase())+'</span> '+esc(user.user_metadata?.username||'Hesab')+'</button>'+(isAdmin?'<button class="ghost" id="adminToggle">Admin</button>':'')}
+function renderCatalog(){
+ const query=low($('q').value.trim()),grid=$('topicGrid');
+ const topics=T.filter(t=>low(t.name).includes(query)||F.some(f=>f.topic_id===t.id&&low((f.formula||'')+' '+(f.name||'')+' '+(f.note||'')).includes(query)));
+ $('topicStat').textContent=T.length;$('formulaStat').textContent=F.length;
+ grid.innerHTML=topics.length?topics.map(t=>{const i=T.indexOf(t),p=iconFor(i),count=F.filter(f=>f.topic_id===t.id).length;return '<button class="topic-card" data-topic="'+esc(t.id)+'" style="--glow:'+p[0]+';--tint:'+p[1]+'"><div class="topic-top"><span class="topic-icon">'+p[2]+'</span><span class="topic-count">'+count+' DÜSTUR</span></div><div><h3>'+esc(t.name)+'</h3><p>'+p[3]+'</p></div><div class="topic-bottom"><span>Mövzunu kəşf et</span><span class="arrow">↗</span></div></button>'}).join(''):'<div class="empty">Axtarışa uyğun mövzu tapılmadı.</div>';
 }
-function goster(){
-  const s=kicik($('q').value.trim());
-  $('nav').innerHTML=T.map(t=>`<button data-t="${t.id}" aria-pressed="${!s&&t.id===secili}">${e(t.name)}</button>`).join('')+(user?`<button data-t="0" aria-pressed="${!s&&secili===0}">Seçilmişlər</button>`:'');
-  const list=secili===0&&!s?[{id:0,name:'Seçilmişlər',video:''}]:T.filter(t=>s||t.id===secili);
-  $('main').innerHTML=list.map(t=>{
-    const d=F.filter(f=>(t.id?f.topic_id===t.id:fav.has(f.id))&&kicik(f.formula+' '+f.name+' '+f.note).includes(s));
-    if(!d.length&&s)return '';
-    const id=(t.video.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|^)([\w-]{11})(?![\w-])/)||[])[1];
-    const video=s||!t.id?'':`<div class="video">${!id?'Video izah tezliklə əlavə olunacaq':location.protocol.startsWith('http')?`<iframe src="https://www.youtube.com/embed/${id}" title="${e(t.name)}" allowfullscreen></iframe>`:`<a href="https://youtu.be/${id}" target="_blank">Videonu YouTube-da aç</a>`}</div>`;
-    return `<section><h2>${e(t.name)}</h2>${video}${d.map(f=>`<div class="f"><b>${e(f.formula)}</b><span><strong>${e(f.name)}</strong>${e(f.note)} ${user?`<button data-fav="${f.id}">${fav.has(f.id)?'★ Seçilib':'☆ Seç'}</button>`:''}</span></div>`).join('')||'<p>Hələ heç nə yoxdur.</p>'}</section>`;
-  }).join('')||'<p>Heç nə tapılmadı.</p>';
+function renderDetail(){
+ if(selected===null){$('content').hidden=true;$('catalog').hidden=false;return}
+ const t=T.find(x=>String(x.id)===String(selected));if(!t){selected=null;return renderDetail()}
+ $('catalog').hidden=true;$('content').hidden=false;
+ const i=T.indexOf(t),p=iconFor(i),query=low($('q').value.trim());
+ let formulas=F.filter(f=>String(f.topic_id)===String(t.id)&&low((f.formula||'')+' '+(f.name||'')+' '+(f.note||'')).includes(query));
+ $('topicDetail').innerHTML='<div class="topic-banner" style="background:radial-gradient(circle at 90% 10%,'+p[1]+',transparent 38%),linear-gradient(120deg,#15223b,#10182a)"><div class="kicker">FİZİKA MÖVZUSU · '+String(i+1).padStart(2,'0')+'</div><h2>'+esc(t.name)+'</h2><p>Əsas anlayışlar, vacib düsturlar və onların izahı.</p></div><div class="section-head"><div><div class="kicker">ÖYRƏNMƏ MATERİALI</div><h2>Düsturlar və izahlar</h2></div><div style="color:var(--muted);font-size:12px">'+formulas.length+' nəticə</div></div><div class="formula-grid">'+(formulas.length?formulas.map(f=>'<article class="formula-card"><div class="formula-top"><span class="formula-tag">ƏSAS DÜSTUR</span>'+(user?'<button class="favbtn '+(fav.has(f.id)?'active':'')+'" data-fav="'+esc(f.id)+'">'+(fav.has(f.id)?'★ Seçilmiş':'☆ Seç')+'</button>':'')+'</div><div class="formula-expression">'+esc(f.formula||'—')+'</div><h3>'+esc(f.name||'')+'</h3><p>'+esc(f.note||'İzah əlavə edilməyib.')+'</p></article>').join(''):'<div class="empty">Bu mövzu üçün hələ düstur əlavə edilməyib.</div>')+'</div>';
 }
-function panel(){
-  const p=$('admin');if(!isAdmin){p.hidden=true;return}
-  const row=(tb,x,keys)=>`<form class="row" data-tb="${tb}" data-id="${x.id||''}">${keys.map(([k,l])=>`<input name="${k}" value="${e(x[k]||'')}" placeholder="${l}" aria-label="${l}" ${k==='note'||k==='video'?'':'required'}>`).join('')}${x.topic_id?`<input type="hidden" name="topic_id" value="${x.topic_id}">`:''}<button>${x.id?'Saxla':'Əlavə et'}</button>${x.id?'<button type="button" data-a="sil">Sil</button>':''}</form>`;
-  const tk=[['name','Mövzu adı'],['video','YouTube linki']],fk=[['formula','Düstur'],['name','Adı'],['note','İzah']];
-  p.innerHTML='<h2>Admin panel</h2><h3>Yeni mövzu</h3>'+row('topics',{},tk)+T.map(t=>`<details><summary>${e(t.name)}</summary>${row('topics',t,tk)}<h4>Düsturlar</h4>${F.filter(f=>f.topic_id===t.id).map(f=>row('formulas',f,fk)).join('')}${row('formulas',{topic_id:t.id},fk)}</details>`).join('');
+function renderAdmin(){
+ const p=$('admin');if(!isAdmin){p.hidden=true;return}
+ p.hidden=false;
+ const row=(tb,x,keys)=>'<form data-tb="'+tb+'" data-id="'+esc(x.id||'')+'">'+keys.map(([k,l])=>'<input name="'+k+'" value="'+esc(x[k]||'')+'" placeholder="'+l+'" aria-label="'+l+'" required>').join('')+'<button type="submit">'+(x.id?'Yadda saxla':'Əlavə et')+'</button>'+(x.id?'<button type="button" data-delete="'+tb+'" data-id="'+esc(x.id)+'">Sil</button>':'')+'</form>';
+ p.innerHTML='<div class="adminbox"><div class="kicker">İDARƏETMƏ</div><h2>Admin paneli</h2><p style="color:var(--muted)">Mövzuları və düsturları buradan idarə et.</p><h3>Yeni mövzu</h3>'+row('topics',{},[['name','Mövzunun adı']])+T.map(t=>'<details><summary>'+esc(t.name)+'</summary>'+row('topics',t,[['name','Mövzunun adı']])+'<h3>Düsturlar</h3>'+F.filter(f=>String(f.topic_id)===String(t.id)).map(f=>row('formulas',f,[['formula','Düstur'],['name','Adı'],['note','İzah']])).join('')+row('formulas',{topic_id:t.id},[['formula','Düstur'],['name','Adı'],['note','İzah']])+'</details>').join('')+'</div>';
 }
-document.addEventListener('submit',async ev=>{
-  ev.preventDefault();const f=ev.target;
-  if(f.id==='resetForm'){
-    const p=$('newpw').value,p2=$('newpw2').value;
-    if(p.length<6)return alert('Şifrə ən azı 6 simvol olmalıdır.');
-    if(p!==p2)return alert('Şifrələr eyni deyil.');
-    const r=await db.auth.updateUser({password:p});
-    if(xeta(r)){recoveryMode=false;hesab();alert('Şifrən uğurla yeniləndi. İndi yeni şifrə ilə daxil ola bilərsən.');}
-    return;
-  }
-  if(f.id==='lf'){
-    const username=$('em').value.trim().toLowerCase(),password=$('pw').value;
-    if(ev.submitter?.value==='up'){
-      const r=await fetch('https://euntvfhatqetnlsffafr.supabase.co/functions/v1/username-register',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','apikey':'sb_publishable_ppOMOXfyoTVGsvSXHzwWAQ_aAkDa026'},
-        body:JSON.stringify({username,password})
-      });
-      const result=await r.json();
-      if(!r.ok){alert('Xəta: '+(result.error||'Qeydiyyat alınmadı'));return;}
-      const login=await db.auth.signInWithPassword({email:username+'@users.physics.invalid',password});
-      if(xeta(login))return;
-      registerMode=false;
-      alert('Hesab yaradıldı! Xoş gəldin, '+username+'.');
-    } else {
-      const email=username.includes('@')?username:(username==='tunay'?'tunayqurbanova1@gmail.com':username+'@users.physics.invalid');
-      xeta(await db.auth.signInWithPassword({email,password}));
-    }
-    return;
-  }
-  const v=Object.fromEntries(new FormData(f)),t=db.from(f.dataset.tb);
-  if(xeta(await(f.dataset.id?t.update(v).eq('id',f.dataset.id):t.insert(v))))yukle();
-});
+async function load(){
+ renderAuth();renderTop();
+ const [t,f]=await Promise.all([db.from('topics').select('*').order('id'),db.from('formulas').select('*').order('id')]);
+ if(error(t)||error(f))return;
+ T=t.data||[];F=f.data||[];fav=new Set();isAdmin=false;
+ if(user){const [a,v]=await Promise.all([db.from('admins').select('user_id').eq('user_id',user.id),db.from('favorites').select('formula_id').eq('user_id',user.id)]);isAdmin=!!a.data?.length;fav=new Set((v.data||[]).map(x=>x.formula_id))}
+ renderTop();renderCatalog();renderDetail();renderAdmin();
+}
 document.addEventListener('click',async ev=>{
-  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.t!==undefined){secili=+d.t;$('q').value='';goster()}
-  if(d.fav){const id=+d.fav;if(xeta(await(fav.has(id)?db.from('favorites').delete().eq('user_id',user.id).eq('formula_id',id):db.from('favorites').insert({user_id:user.id,formula_id:id})))){fav.has(id)?fav.delete(id):fav.add(id);goster()}}
-  if(d.a==='cix')await db.auth.signOut();
-  if(d.a==='panel')$('admin').hidden=!$('admin').hidden;
-  if(d.a==='reg'){registerMode=true;hesab()}
-  if(d.a==='regcancel'){registerMode=false;hesab()}
-  if(d.a==='sil'&&confirm('Silinsin?')){const f=b.form;if(xeta(await db.from(f.dataset.tb).delete().eq('id',f.dataset.id)))yukle()}
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.openAuth){openAuth(b.dataset.openAuth);return}
+ if(b.id==='closeAuth'||b.id==='closeAccount'){closeAuth();return}
+ if(b.id==='switchAuth'){authMode=authMode==='register'?'login':'register';renderAuth();return}
+ if(b.id==='logoutBtn'){await db.auth.signOut();closeAuth();return}
+ if(b.id==='accountBtn'){openAuth('login');renderAuth();return}
+ if(b.id==='adminToggle'){$('admin').hidden=!$('admin').hidden;$('admin').scrollIntoView({behavior:'smooth'});return}
+ if(b.dataset.topic!==undefined){selected=b.dataset.topic;$('q').value='';renderDetail();$('content').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(b.id==='backBtn'){selected=null;renderDetail();$('catalog').scrollIntoView({behavior:'smooth'});return}
+ if(b.dataset.fav){if(!user)return openAuth('login');const id=Number(b.dataset.fav);const res=fav.has(id)?await db.from('favorites').delete().eq('user_id',user.id).eq('formula_id',id):await db.from('favorites').insert({user_id:user.id,formula_id:id});if(!error(res)){fav.has(id)?fav.delete(id):fav.add(id);renderDetail()}return}
+ if(b.dataset.delete){if(!confirm('Bu məlumat silinsin?'))return;const res=await db.from(b.dataset.delete).delete().eq('id',b.dataset.id);if(!error(res))await load();return}
 });
-$('q').oninput=goster;
-db.auth.onAuthStateChange((ev,s)=>{user=s?.user||null;setTimeout(()=>{
-  if(ev==='PASSWORD_RECOVERY'){recoveryMode=true;hesab();window.scrollTo({top:0,behavior:'smooth'});}
-  if(ev!=='TOKEN_REFRESHED')yukle();
-},0)});
+document.addEventListener('submit',async ev=>{
+ const f=ev.target;ev.preventDefault();
+ if(f.id==='authForm'){
+  const username=$('username').value.trim().toLowerCase(),password=$('password').value,register=authMode==='register';
+  if(register){try{const r=await fetch('https://euntvfhatqetnlsffafr.supabase.co/functions/v1/username-register',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_ppOMOXfyoTVGsvSXHzwWAQ_aAkDa026'},body:JSON.stringify({username,password})});const result=await r.json();if(!r.ok){alert('Xəta: '+(result.error||'Qeydiyyat alınmadı'));return}}catch(e){alert('Serverlə əlaqə qurulmadı. Bir az sonra yenidən yoxla.');return}}
+  const email=username.includes('@')?username:(username==='tunay'?'tunayqurbanova1@gmail.com':username+'@users.physics.invalid');
+  const res=await db.auth.signInWithPassword({email,password});if(error(res))return;closeAuth();return
+ }
+ if(f.id==='resetForm'){const p=$('newpw').value,p2=$('newpw2').value;if(p.length<8)return alert('Şifrə ən azı 8 simvol olmalıdır.');if(p!==p2)return alert('Şifrələr eyni deyil.');const res=await db.auth.updateUser({password:p});if(!error(res)){recoveryMode=false;renderAuth();alert('Şifrən yeniləndi.')}return}
+ const data=Object.fromEntries(new FormData(f)),table=db.from(f.dataset.tb);let res;
+ if(f.dataset.id)res=await table.update(data).eq('id',f.dataset.id);else{if(f.dataset.tb==='formulas'&&f.querySelector('[name=topic_id]'))data.topic_id=f.querySelector('[name=topic_id]').value;res=await table.insert(data)}
+ if(!error(res))await load();
+});
+$('q').addEventListener('input',()=>{if(selected===null)renderCatalog();else renderDetail()});
+$('closeAuth').addEventListener('click',closeAuth);
+$('auth').addEventListener('click',ev=>{if(ev.target===$('auth'))closeAuth()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeAuth()});
+db.auth.onAuthStateChange((event,session)=>{user=session?.user||null;setTimeout(()=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;openAuth('login');renderAuth()}if(event!=='TOKEN_REFRESHED')load()},0)});
+load();
 </script>
 </body>
 </html>
