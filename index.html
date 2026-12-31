@@ -76,7 +76,7 @@ const db=supabase.createClient('https://euntvfhatqetnlsffafr.supabase.co','sb_pu
 const $=i=>document.getElementById(i);
 const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const kicik=s=>s.toLocaleLowerCase('az');
-let T=[],F=[],fav=new Set(),user=null,isAdmin=false,secili=null;
+let T=[],F=[],fav=new Set(),user=null,isAdmin=false,secili=null,recoveryMode=false;
 function xeta(r){if(r.error)alert('Xəta: '+r.error.message);return !r.error}
 async function yukle(){
   const [t,f]=await Promise.all([db.from('topics').select('*').order('id'),db.from('formulas').select('*').order('id')]);
@@ -90,6 +90,10 @@ async function yukle(){
   hesab();goster();panel();
 }
 function hesab(){
+  if(recoveryMode){
+    $('auth').innerHTML=`<form id="resetForm"><h2>Yeni şifrə təyin et</h2><input id="newpw" type="password" minlength="6" autocomplete="new-password" placeholder="Yeni şifrə (ən azı 6 simvol)" required><input id="newpw2" type="password" minlength="6" autocomplete="new-password" placeholder="Yeni şifrəni təkrar yaz" required><p><button type="submit">Şifrəni yenilə</button></p></form>`;
+    return;
+  }
   $('auth').innerHTML=user?`<p>${e(user.email)} <button data-a="cix">Çıxış</button> ${isAdmin?'<button data-a="panel">Admin panel</button>':''}</p>`
   :`<form id="lf"><input type="text" id="em" placeholder="İstifadəçi adı və ya email" autocomplete="username" required><input type="password" id="pw" placeholder="Şifrə" autocomplete="current-password" required><p><button value="in">Daxil ol</button> <button type="button" data-a="unut">Şifrəni unutdum</button></p></form>`;
 }
@@ -113,6 +117,14 @@ function panel(){
 }
 document.addEventListener('submit',async ev=>{
   ev.preventDefault();const f=ev.target;
+  if(f.id==='resetForm'){
+    const p=$('newpw').value,p2=$('newpw2').value;
+    if(p.length<6)return alert('Şifrə ən azı 6 simvol olmalıdır.');
+    if(p!==p2)return alert('Şifrələr eyni deyil.');
+    const r=await db.auth.updateUser({password:p});
+    if(xeta(r)){recoveryMode=false;hesab();alert('Şifrən uğurla yeniləndi. İndi yeni şifrə ilə daxil ola bilərsən.');}
+    return;
+  }
   if(f.id==='lf'){
     const c={email:$('em').value,password:$('pw').value};
     if(ev.submitter?.value==='up'){if(xeta(await db.auth.signUp(c)))alert('Emailinizi yoxlayıb qeydiyyatı təsdiqləyin.')}
@@ -132,10 +144,10 @@ document.addEventListener('click',async ev=>{
   if(d.a==='sil'&&confirm('Silinsin?')){const f=b.form;if(xeta(await db.from(f.dataset.tb).delete().eq('id',f.dataset.id)))yukle()}
 });
 $('q').oninput=goster;
-db.auth.onAuthStateChange((ev,s)=>{user=s?.user||null;setTimeout(async()=>{
-  if(ev==='PASSWORD_RECOVERY'){const p=prompt('Yeni şifrə:');if(p)xeta(await db.auth.updateUser({password:p}))}
+db.auth.onAuthStateChange((ev,s)=>{user=s?.user||null;setTimeout(()=>{
+  if(ev==='PASSWORD_RECOVERY'){recoveryMode=true;hesab();window.scrollTo({top:0,behavior:'smooth'});}
   if(ev!=='TOKEN_REFRESHED')yukle();
-})});
+},0)});
 </script>
 </body>
 </html>
