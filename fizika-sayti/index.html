@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fizika dərsləri</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#14233b;--mut:#56657a;--line:#cfd9e3;--acc:#1d5fd1;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101a2b;--card:#17243a;--ink:#e8eef7;--mut:#9fb0c6;--line:#2c3d58;--acc:#7fb0ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,system-ui,sans-serif}
+main,header{max-width:900px;margin:auto;padding:20px}
+h1,h2,.f b{font-family:Literata,Georgia,serif}
+h1{font-size:2.3rem;margin:24px 0 8px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+button{cursor:pointer}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+input{width:100%}
+section{margin-bottom:44px}
+h2{border-bottom:2px solid var(--ink);padding-bottom:6px}
+.video{aspect-ratio:16/9;background:var(--card);border:1px dashed var(--line);display:grid;place-items:center;color:var(--mut);margin-bottom:16px}
+.video iframe{width:100%;height:100%;border:0}
+.f{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.f b{font-size:1.5rem;color:var(--acc)}
+.f span{color:var(--mut)}
+.f strong{display:block;color:var(--ink)}
+@media(max-width:520px){.f{grid-template-columns:1fr;gap:2px}}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.row input{flex:1 1 140px;width:auto}#lf input{max-width:320px;margin:0 6px 6px 0}summary{cursor:pointer;padding:8px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Fizikanı izahla öyrən</h1>
+<p>Mövzunu seç, videoya bax, düsturu təkrarla.</p>
+<input id="q" type="search" placeholder="Düstur axtar, məsələn: təzyiq" aria-label="Düstur axtar">
+<nav id="nav"></nav>
+<div id="auth"></div>
+</header>
+<main id="main"></main>
+<main id="admin" hidden></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const db=supabase.createClient('https://nlakyuzksvdrescadpit.supabase.co','sb_publishable_c2Ir3jW2L8NfokVNEYLYqQ_dydkV6vu');
+const $=i=>document.getElementById(i);
+const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const kicik=s=>s.toLocaleLowerCase('az');
+let T=[],F=[],fav=new Set(),user=null,isAdmin=false,secili=null;
+function xeta(r){if(r.error)alert('Xəta: '+r.error.message);return !r.error}
+async function yukle(){
+  const [t,f]=await Promise.all([db.from('topics').select('*').order('id'),db.from('formulas').select('*').order('id')]);
+  if(!xeta(t)||!xeta(f))return;
+  T=t.data;F=f.data;fav=new Set();isAdmin=false;
+  if(user){
+    const [a,v]=await Promise.all([db.from('admins').select('user_id'),db.from('favorites').select('formula_id')]);
+    isAdmin=!!a.data?.length;fav=new Set((v.data||[]).map(x=>x.formula_id));
+  }
+  if(!T.some(x=>x.id===secili))secili=T[0]?.id;
+  hesab();goster();panel();
+}
+function hesab(){
+  $('auth').innerHTML=user?`<p>${e(user.email)} <button data-a="cix">Çıxış</button> ${isAdmin?'<button data-a="panel">Admin panel</button>':''}</p>`
+  :`<form id="lf"><input type="email" id="em" placeholder="Email" required><input type="password" id="pw" placeholder="Şifrə (ən azı 6 simvol)" minlength="6" required><p><button value="in">Daxil ol</button> <button value="up">Qeydiyyat</button> <button type="button" data-a="unut">Şifrəni unutdum</button></p></form>`;
+}
+function goster(){
+  const s=kicik($('q').value.trim());
+  $('nav').innerHTML=T.map(t=>`<button data-t="${t.id}" aria-pressed="${!s&&t.id===secili}">${e(t.name)}</button>`).join('')+(user?`<button data-t="0" aria-pressed="${!s&&secili===0}">Seçilmişlər</button>`:'');
+  const list=secili===0&&!s?[{id:0,name:'Seçilmişlər',video:''}]:T.filter(t=>s||t.id===secili);
+  $('main').innerHTML=list.map(t=>{
+    const d=F.filter(f=>(t.id?f.topic_id===t.id:fav.has(f.id))&&kicik(f.formula+' '+f.name+' '+f.note).includes(s));
+    if(!d.length&&s)return '';
+    const id=(t.video.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|^)([\w-]{11})(?![\w-])/)||[])[1];
+    const video=s||!t.id?'':`<div class="video">${!id?'Video izah tezliklə əlavə olunacaq':location.protocol.startsWith('http')?`<iframe src="https://www.youtube.com/embed/${id}" title="${e(t.name)}" allowfullscreen></iframe>`:`<a href="https://youtu.be/${id}" target="_blank">Videonu YouTube-da aç</a>`}</div>`;
+    return `<section><h2>${e(t.name)}</h2>${video}${d.map(f=>`<div class="f"><b>${e(f.formula)}</b><span><strong>${e(f.name)}</strong>${e(f.note)} ${user?`<button data-fav="${f.id}">${fav.has(f.id)?'★ Seçilib':'☆ Seç'}</button>`:''}</span></div>`).join('')||'<p>Hələ heç nə yoxdur.</p>'}</section>`;
+  }).join('')||'<p>Heç nə tapılmadı.</p>';
+}
+function panel(){
+  const p=$('admin');if(!isAdmin){p.hidden=true;return}
+  const row=(tb,x,keys)=>`<form class="row" data-tb="${tb}" data-id="${x.id||''}">${keys.map(([k,l])=>`<input name="${k}" value="${e(x[k]||'')}" placeholder="${l}" aria-label="${l}" ${k==='note'||k==='video'?'':'required'}>`).join('')}${x.topic_id?`<input type="hidden" name="topic_id" value="${x.topic_id}">`:''}<button>${x.id?'Saxla':'Əlavə et'}</button>${x.id?'<button type="button" data-a="sil">Sil</button>':''}</form>`;
+  const tk=[['name','Mövzu adı'],['video','YouTube linki']],fk=[['formula','Düstur'],['name','Adı'],['note','İzah']];
+  p.innerHTML='<h2>Admin panel</h2><h3>Yeni mövzu</h3>'+row('topics',{},tk)+T.map(t=>`<details><summary>${e(t.name)}</summary>${row('topics',t,tk)}<h4>Düsturlar</h4>${F.filter(f=>f.topic_id===t.id).map(f=>row('formulas',f,fk)).join('')}${row('formulas',{topic_id:t.id},fk)}</details>`).join('');
+}
+document.addEventListener('submit',async ev=>{
+  ev.preventDefault();const f=ev.target;
+  if(f.id==='lf'){
+    const c={email:$('em').value,password:$('pw').value};
+    if(ev.submitter?.value==='up'){if(xeta(await db.auth.signUp(c)))alert('Emailinizi yoxlayıb qeydiyyatı təsdiqləyin.')}
+    else xeta(await db.auth.signInWithPassword(c));
+    return;
+  }
+  const v=Object.fromEntries(new FormData(f)),t=db.from(f.dataset.tb);
+  if(xeta(await(f.dataset.id?t.update(v).eq('id',f.dataset.id):t.insert(v))))yukle();
+});
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.t!==undefined){secili=+d.t;$('q').value='';goster()}
+  if(d.fav){const id=+d.fav;if(xeta(await(fav.has(id)?db.from('favorites').delete().eq('formula_id',id):db.from('favorites').insert({formula_id:id})))){fav.has(id)?fav.delete(id):fav.add(id);goster()}}
+  if(d.a==='cix')await db.auth.signOut();
+  if(d.a==='panel')$('admin').hidden=!$('admin').hidden;
+  if(d.a==='unut'){const m=$('em').value;if(!m)return alert('Əvvəlcə emailinizi yazın.');if(xeta(await db.auth.resetPasswordForEmail(m,{redirectTo:location.href.split('#')[0]})))alert('Bərpa linki emailə göndərildi.')}
+  if(d.a==='sil'&&confirm('Silinsin?')){const f=b.form;if(xeta(await db.from(f.dataset.tb).delete().eq('id',f.dataset.id)))yukle()}
+});
+$('q').oninput=goster;
+db.auth.onAuthStateChange((ev,s)=>{user=s?.user||null;setTimeout(async()=>{
+  if(ev==='PASSWORD_RECOVERY'){const p=prompt('Yeni şifrə:');if(p)xeta(await db.auth.updateUser({password:p}))}
+  if(ev!=='TOKEN_REFRESHED')yukle();
+})});
+</script>
+</body>
+</html>
