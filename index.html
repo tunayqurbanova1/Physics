@@ -32,6 +32,25 @@ footer{border-top:1px solid var(--line);padding:28px 0 38px;color:#6f7e9b;font-s
 .user-pill{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#ffffff08;border-radius:13px;padding:7px 10px 7px 7px;font-size:12px;font-weight:700}.avatar{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#6d8dff,#5dd9cb);color:#081120;font-weight:800}
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding:65px 0 40px;gap:5px}.visual{height:330px;max-width:560px;width:100%;margin:auto}.topic-grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
 @media(max-width:560px){.wrap{width:min(100% - 28px,1180px)}.topbar{height:70px}.brand{font-size:16px}.top-actions .ghost{display:none}.hero{padding:52px 0 35px}.hero h1{font-size:46px}.hero-copy{font-size:15px}.visual{height:280px}.orbital{width:260px}.core{width:112px;height:112px;border-radius:32px}.core svg{width:65px}.fc1{right:0;top:16px}.fc2{left:0;bottom:15px}.stats{gap:8px;margin-bottom:58px}.stat{padding:13px 11px}.stat strong{font-size:20px}.stat span{font-size:10px}.section-head{align-items:flex-start;flex-direction:column}.searchbox{width:100%}.topic-grid{grid-template-columns:1fr 1fr;gap:10px}.topic-card{padding:15px;min-height:185px}.topic-card h3{font-size:16px;margin-top:16px}.topic-card p{font-size:11px}.topic-icon{width:40px;height:40px;font-size:20px}.topic-count{font-size:9px}.formula-grid{grid-template-columns:1fr}.topic-banner{padding:22px}.topic-banner h2{font-size:27px}.footerinner{flex-direction:column;align-items:flex-start}}
+
+.admin-shell{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(145deg,#111b30,#0b1425);box-shadow:0 24px 70px #0004}
+.admin-head{padding:26px 28px;background:radial-gradient(circle at 92% 0,#6b8cff20,transparent 35%);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.admin-head h2{font:600 29px 'Space Grotesk';margin:5px 0}.admin-head p{color:var(--muted);margin:0;font-size:13px}
+.admin-tabs{display:flex;gap:7px;padding:13px 20px;border-bottom:1px solid var(--line);overflow:auto;background:#0b1424}
+.admin-tabs button{white-space:nowrap;border:1px solid transparent;border-radius:10px;padding:9px 13px;background:transparent;color:#9aaaca;font-size:12px;font-weight:800}
+.admin-tabs button.active,.admin-tabs button:hover{color:#fff;background:#718eff19;border-color:#718eff40}
+.admin-body{padding:22px 24px}.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.admin-stat{padding:17px;border:1px solid var(--line);border-radius:15px;background:#ffffff05}.admin-stat strong{display:block;font:600 25px 'Space Grotesk'}.admin-stat span{font-size:11px;color:var(--muted)}
+.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 16px}.admin-search{background:#091326;color:white;border:1px solid var(--line);border-radius:11px;padding:11px 13px;min-width:220px;outline:none}.admin-userlist{display:grid;gap:9px}
+.admin-user{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(100px,.7fr) minmax(110px,.7fr) auto;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:#ffffff04}
+.admin-user strong{display:block;font-size:13px}.admin-user small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.admin-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.admin-actions button,.admin-toolbtn{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#17243d;font-size:11px;font-weight:700}.admin-actions button:hover,.admin-toolbtn:hover{border-color:#829dff}.admin-actions .danger{color:#ff9eaa;border-color:#ff879533}.admin-actions .good{color:#76e3c7;border-color:#65dfc433}
+.admin-badge{display:inline-block;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:800;background:#ffffff0c;color:#a9b7d0}.admin-badge.admin{background:#a78bfa20;color:#c5adff}.admin-badge.banned{background:#ff77851b;color:#ff9aa5}
+.admin-log{display:grid;grid-template-columns:170px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.admin-log small{color:var(--muted)}
+.admin-create{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;padding:16px;border:1px solid var(--line);border-radius:15px;margin-bottom:17px;background:#ffffff04}.admin-create input{min-width:0;background:#091326;color:white;border:1px solid var(--line);border-radius:10px;padding:11px}
+.admin-hint{color:var(--muted);font-size:12px}.admin-pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin:18px 0}
+.admin-content details{border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0}.admin-content summary{cursor:pointer;font-weight:700}.admin-content form{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.admin-content input{min-width:130px;flex:1;background:#091326;color:white;border:1px solid var(--line);border-radius:9px;padding:10px}.admin-content button{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#1b2944}.admin-content button[type=submit]{background:#657fff;border:0}
+@media(max-width:760px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-user{grid-template-columns:1fr auto}.admin-user .admin-user-meta{grid-column:1/-1}.admin-actions{grid-column:1/-1;justify-content:flex-start}.admin-log{grid-template-columns:1fr auto}.admin-log small{grid-column:1/-1}.admin-create{grid-template-columns:1fr}.admin-body{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -89,11 +108,49 @@ function renderDetail(){
  let formulas=F.filter(f=>String(f.topic_id)===String(t.id)&&low((f.formula||'')+' '+(f.name||'')+' '+(f.note||'')).includes(query));
  $('topicDetail').innerHTML='<div class="topic-banner" style="background:radial-gradient(circle at 90% 10%,'+p[1]+',transparent 38%),linear-gradient(120deg,#15223b,#10182a)"><div class="kicker">FİZİKA MÖVZUSU · '+String(i+1).padStart(2,'0')+'</div><h2>'+esc(t.name)+'</h2><p>Əsas anlayışlar, vacib düsturlar və onların izahı.</p></div><div class="section-head"><div><div class="kicker">ÖYRƏNMƏ MATERİALI</div><h2>Düsturlar və izahlar</h2></div><div style="color:var(--muted);font-size:12px">'+formulas.length+' nəticə</div></div><div class="formula-grid">'+(formulas.length?formulas.map(f=>'<article class="formula-card"><div class="formula-top"><span class="formula-tag">ƏSAS DÜSTUR</span>'+(user?'<button class="favbtn '+(fav.has(f.id)?'active':'')+'" data-fav="'+esc(f.id)+'">'+(fav.has(f.id)?'★ Seçilmiş':'☆ Seç')+'</button>':'')+'</div><div class="formula-expression">'+esc(f.formula||'—')+'</div><h3>'+esc(f.name||'')+'</h3><p>'+esc(f.note||'İzah əlavə edilməyib.')+'</p></article>').join(''):'<div class="empty">Bu mövzu üçün hələ düstur əlavə edilməyib.</div>')+'</div>';
 }
+
+let adminTab='overview',adminUsers=[],adminPage=1,adminHasMore=false;
+async function adminCall(payload){
+ const {data,error:invokeError}=await db.functions.invoke('admin-control',{body:payload});
+ if(invokeError){let msg=invokeError.message||'Admin əməliyyatı alınmadı';try{const j=await invokeError.context?.json?.();if(j?.error)msg=j.error}catch{}alert('Xəta: '+msg);return null}
+ if(data?.error){alert('Xəta: '+data.error);return null}
+ return data;
+}
 function renderAdmin(){
  const p=$('admin');if(!isAdmin){p.hidden=true;return}
  p.hidden=false;
+ p.innerHTML='<div class="admin-shell"><div class="admin-head"><div><div class="kicker">PHYSICA CONTROL CENTER</div><h2>İdarəetmə mərkəzi</h2><p>İstifadəçilər, təhlükəsizlik, dərs məzmunu və sistem fəaliyyəti.</p></div><span class="admin-badge admin">● ADMIN ACCESS</span></div><div class="admin-tabs"><button data-admin-tab="overview" class="'+(adminTab==='overview'?'active':'')+'">Ümumi baxış</button><button data-admin-tab="users" class="'+(adminTab==='users'?'active':'')+'">İstifadəçilər</button><button data-admin-tab="content" class="'+(adminTab==='content'?'active':'')+'">Məzmun idarəsi</button><button data-admin-tab="logs" class="'+(adminTab==='logs'?'active':'')+'">Fəaliyyət jurnalı</button></div><div class="admin-body" id="adminBody"></div></div>';
+ renderAdminTab();
+}
+function renderAdminTab(){
+ const body=$('adminBody');if(!body||!isAdmin)return;
+ if(adminTab==='overview'){
+ body.innerHTML='<div class="admin-stats"><div class="admin-stat"><strong>'+T.length+'</strong><span>Fizika mövzusu</span></div><div class="admin-stat"><strong>'+F.length+'</strong><span>Düstur və izah</span></div><div class="admin-stat"><strong>'+adminUsers.length+(adminHasMore?'+':'')+'</strong><span>Yüklənmiş istifadəçi</span></div><div class="admin-stat"><strong>Aktiv</strong><span>Supabase Auth</span></div></div><div class="adminbox"><h2>İdarəetmə alətləri</h2><p class="admin-hint">İstifadəçilərin hesab statusunu və rollarını idarə et, şifrəni sıfırla, kontenti yenilə və vacib admin əməliyyatlarını yoxla.</p><button class="admin-toolbtn" data-admin-tab="users">İstifadəçiləri idarə et →</button> <button class="admin-toolbtn" data-admin-tab="content">Məzmunu redaktə et →</button> <button class="admin-toolbtn" data-admin-tab="logs">Jurnala bax →</button></div>';
+ if(!adminUsers.length) loadAdminUsers(1,false);
+ return;
+ }
+ if(adminTab==='users'){renderUsers();return}
+ if(adminTab==='content'){
  const row=(tb,x,keys)=>'<form data-tb="'+tb+'" data-id="'+esc(x.id||'')+'">'+(x.topic_id?'<input type="hidden" name="topic_id" value="'+esc(x.topic_id)+'">':'')+keys.map(([k,l])=>'<input name="'+k+'" value="'+esc(x[k]||'')+'" placeholder="'+l+'" aria-label="'+l+'" required>').join('')+'<button type="submit">'+(x.id?'Yadda saxla':'Əlavə et')+'</button>'+(x.id?'<button type="button" data-delete="'+tb+'" data-id="'+esc(x.id)+'">Sil</button>':'')+'</form>';
- p.innerHTML='<div class="adminbox"><div class="kicker">İDARƏETMƏ</div><h2>Admin paneli</h2><p style="color:var(--muted)">Mövzuları və düsturları buradan idarə et.</p><h3>Yeni mövzu</h3>'+row('topics',{},[['name','Mövzunun adı']])+T.map(t=>'<details><summary>'+esc(t.name)+'</summary>'+row('topics',t,[['name','Mövzunun adı']])+'<h3>Düsturlar</h3>'+F.filter(f=>String(f.topic_id)===String(t.id)).map(f=>row('formulas',f,[['formula','Düstur'],['name','Adı'],['note','İzah']])).join('')+row('formulas',{topic_id:t.id},[['formula','Düstur'],['name','Adı'],['note','İzah']])+'</details>').join('')+'</div>';
+ body.innerHTML='<div class="admin-content"><div class="kicker">TƏDRİS MƏZMUNU</div><h2>Mövzu və düstur redaktoru</h2><p class="admin-hint">Dəyişikliklər verilənlər bazasına yazılır və saytda dərhal görünür.</p><h3>Yeni mövzu</h3>'+row('topics',{},[['name','Mövzunun adı']])+T.map(t=>'<details><summary>'+esc(t.name)+'</summary>'+row('topics',t,[['name','Mövzunun adı']])+'<h3>Düsturlar</h3>'+F.filter(f=>String(f.topic_id)===String(t.id)).map(f=>row('formulas',f,[['formula','Düstur'],['name','Adı'],['note','İzah']])).join('')+row('formulas',{topic_id:t.id},[['formula','Düstur'],['name','Adı'],['note','İzah']])+'</details>').join('')+'</div>';return;
+ }
+ if(adminTab==='logs'){body.innerHTML='<div class="kicker">AUDIT TRAIL</div><h2>Son admin əməliyyatları</h2><div id="adminLogs" class="admin-hint">Jurnal yüklənir...</div>';loadAdminLogs();return}
+}
+async function loadAdminUsers(page=1,draw=true){
+ const data=await adminCall({action:'list_users',page});if(!data)return;
+ adminUsers=data.users||[];adminPage=data.page||1;adminHasMore=!!data.has_more;
+ if(draw){renderUsers()}else if(adminTab==='overview'){renderAdminTab()}
+}
+function renderUsers(){
+ const body=$('adminBody');if(!body)return;
+ const query=low(body.querySelector('#adminUserSearch')?.value||'');
+ const list=adminUsers.filter(u=>low(u.username+' '+u.email).includes(query));
+ body.innerHTML='<div class="kicker">HESAB VƏ GİRİŞ NƏZARƏTİ</div><h2>İstifadəçilər</h2><p class="admin-hint">Şifrələr heç vaxt göstərilmir. Admin yalnız yeni şifrə təyin edə, hesabı bloklaya və ya rolunu dəyişə bilər.</p><form id="adminCreateUser" class="admin-create"><input name="username" placeholder="Yeni username" minlength="3" maxlength="24" required><input name="password" type="password" placeholder="İlkin şifrə (8+ simvol)" minlength="8" required><button class="primary">Hesab yarat</button></form><div class="admin-toolbar"><input id="adminUserSearch" class="admin-search" placeholder="Username və email üzrə axtar..." value="'+esc(query)+'"><span class="admin-hint">Səhifə '+adminPage+' · '+adminUsers.length+' hesab</span></div><div class="admin-userlist">'+(list.length?list.map(u=>{const banned=!!u.banned_until&&new Date(u.banned_until)>new Date();return '<div class="admin-user"><div><strong>'+esc(u.username)+'</strong><small>'+esc(u.email||'')+'</small></div><div class="admin-user-meta"><span class="admin-badge '+(u.is_admin?'admin':'')+'">'+(u.is_admin?'ADMIN':'İSTİFADƏÇİ')+'</span> <span class="admin-badge '+(banned?'banned':'')+'">'+(banned?'BLOKLANIB':'AKTİV')+'</span></div><div class="admin-user-meta"><small>Qeydiyyat: '+(u.created_at?new Date(u.created_at).toLocaleDateString('az-AZ'):'—')+'</small><small>Son giriş: '+(u.last_sign_in_at?new Date(u.last_sign_in_at).toLocaleDateString('az-AZ'):'hələ olmayıb')+'</small></div><div class="admin-actions"><button data-user-action="password" data-user-id="'+u.id+'">Şifrə</button><button class="'+(banned?'good':'danger')+'" data-user-action="ban" data-banned="'+(banned?'1':'0')+'" data-user-id="'+u.id+'">'+(banned?'Blokdan çıxar':'Blokla')+'</button><button data-user-action="role" data-admin="'+(u.is_admin?'1':'0')+'" data-user-id="'+u.id+'">'+(u.is_admin?'Admini götür':'Admin et')+'</button><button class="danger" data-user-action="delete" data-user-id="'+u.id+'">Sil</button></div></div>'}).join(''):'<div class="empty">Axtarışa uyğun istifadəçi yoxdur.</div>')+'</div><div class="admin-pagination"><button class="admin-toolbtn" data-admin-page="prev" '+(adminPage<=1?'disabled':'')+'>← Əvvəlki</button><span class="admin-hint">Səhifə '+adminPage+'</span><button class="admin-toolbtn" data-admin-page="next" '+(!adminHasMore?'disabled':'')+'>Növbəti →</button></div>';
+ const search=$('adminUserSearch');search?.addEventListener('input',()=>{const val=search.value;const pos=search.selectionStart;renderUsers();const next=$('adminUserSearch');next.focus();next.setSelectionRange(pos,pos)});
+}
+async function loadAdminLogs(){
+ const data=await adminCall({action:'list_logs'});const el=$('adminLogs');if(!el||!data)return;
+ el.innerHTML=(data.logs||[]).length?data.logs.map(x=>'<div class="admin-log"><small>'+new Date(x.created_at).toLocaleString('az-AZ')+'</small><strong>'+esc(x.action)+'</strong><small>'+esc(x.target_user_id||'Sistem')+'</small></div>').join(''):'Hələ admin əməliyyatı qeydə alınmayıb.';
 }
 async function load(){
  renderAuth();renderTop();
