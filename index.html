@@ -267,8 +267,8 @@ document.addEventListener('click',async ev=>{
   if(action==='delete'){if(!confirm('Bu hesab tamamilə silinsin? Bu əməliyyat geri qaytarılmır.'))return;const r=await adminCall({action:'delete_user',user_id:id});if(r)await loadAdminUsers(adminPage)}
   return
  }
- if(b.dataset.quizTopic){quizTopic=b.dataset.quizTopic;quizPool=shuffleItems(Q.filter(x=>String(x.topic_id)===String(quizTopic)));quizIndex=0;quizPicked=null;quizScore=0;renderQuestionLibrary();return}
- if(b.hasAttribute('data-quiz-mixed')){quizTopic='mixed';quizPool=shuffleItems(Q).slice(0,Math.min(20,Q.length));quizIndex=0;quizPicked=null;quizScore=0;renderQuestionLibrary();return}
+ if(b.hasAttribute('data-quiz-topic')){const topicId=b.getAttribute('data-quiz-topic');quizTopic=topicId;quizPool=shuffleItems(Q.filter(x=>String(x.topic_id)===String(topicId)));quizIndex=0;quizPicked=null;quizScore=0;switchPage('questions');renderQuestionLibrary();$('quizStage')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(b.hasAttribute('data-quiz-mixed')){quizTopic='mixed';quizPool=shuffleItems(Q).slice(0,Math.min(20,Q.length));quizIndex=0;quizPicked=null;quizScore=0;switchPage('questions');renderQuestionLibrary();$('quizStage')?.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(b.dataset.answer!==undefined&&quizPicked===null){const x=quizPool[quizIndex];if(!x)return;quizPicked=Number(b.dataset.answer);if(quizPicked===Number(x.answer_index))quizScore++;renderQuiz();return}
  if(b.hasAttribute('data-quiz-next')){quizIndex++;quizPicked=null;renderQuiz();return}
  if(b.hasAttribute('data-quiz-back')){quizTopic=null;quizPool=[];quizIndex=0;quizPicked=null;renderQuestionLibrary();return}
