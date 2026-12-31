@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fizika dərsləri</title>
+<title>Physics — Fizikanı izahla öyrən</title>
+<meta name="description" content="Fizika mövzularını, düsturları və video izahları Azərbaycan dilində öyrən.">
 <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f6f8;--card:#fff;--ink:#14233b;--mut:#56657a;--line:#cfd9e3;--acc:#1d5fd1;color-scheme:light}
@@ -28,6 +29,35 @@ h2{border-bottom:2px solid var(--ink);padding-bottom:6px}
 .f strong{display:block;color:var(--ink)}
 @media(max-width:520px){.f{grid-template-columns:1fr;gap:2px}}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.row input{flex:1 1 140px;width:auto}#lf input{max-width:320px;margin:0 6px 6px 0}summary{cursor:pointer;padding:8px 0}
+
+:root{scroll-behavior:smooth}
+::selection{background:var(--acc);color:#fff}
+body{background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 42%),var(--bg)}
+header{padding-top:36px}
+header h1{letter-spacing:-.045em;line-height:1.12;max-width:720px}
+header>p{color:var(--mut);font-size:1.08rem;margin:12px 0 22px}
+header input{min-height:50px;border-radius:14px;padding:12px 16px;box-shadow:0 8px 30px #10233b0c}
+nav{gap:10px;margin:20px 0 12px}
+button{border-radius:12px;padding:10px 15px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+button:hover{transform:translateY(-1px);border-color:var(--acc)}
+button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);margin:24px 0 34px;box-shadow:0 16px 45px #10233b0b}
+h2{border:0;font-size:1.65rem;letter-spacing:-.025em;margin:0 0 18px;padding:0}
+.video{border:0;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 13%,var(--card)),var(--card));margin:18px 0 24px}
+.f{grid-template-columns:minmax(130px,230px) 1fr;gap:20px;padding:18px 0}
+.f b{font-size:clamp(1.25rem,2.7vw,1.8rem);overflow-wrap:anywhere}
+.f span{line-height:1.7}
+.f button{margin:8px 0 0 8px;font-size:.88rem;padding:6px 10px}
+#auth p{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--mut)}
+#admin{max-width:900px;margin:0 auto 60px;padding:20px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+summary{font-weight:600}
+form.row{align-items:center}
+form.row input{min-width:120px}
+#lf{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+#lf input{max-width:100%;margin:5px 0}
+main>p{padding:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--mut)}
+@media(max-width:520px){header h1{font-size:2rem}.f{grid-template-columns:1fr;gap:6px}}
 </style>
 </head>
 <body>
@@ -42,7 +72,7 @@ h2{border-bottom:2px solid var(--ink);padding-bottom:6px}
 <main id="admin" hidden></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const db=supabase.createClient('https://nlakyuzksvdrescadpit.supabase.co','sb_publishable_c2Ir3jW2L8NfokVNEYLYqQ_dydkV6vu');
+const db=supabase.createClient('https://euntvfhatqetnlsffafr.supabase.co','sb_publishable_ppOMOXfyoTVGsvSXHzwWAQ_aAkDa026');
 const $=i=>document.getElementById(i);
 const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const kicik=s=>s.toLocaleLowerCase('az');
@@ -53,7 +83,7 @@ async function yukle(){
   if(!xeta(t)||!xeta(f))return;
   T=t.data;F=f.data;fav=new Set();isAdmin=false;
   if(user){
-    const [a,v]=await Promise.all([db.from('admins').select('user_id'),db.from('favorites').select('formula_id')]);
+    const [a,v]=await Promise.all([db.from('admins').select('user_id').eq('user_id',user.id),db.from('favorites').select('formula_id').eq('user_id',user.id)]);
     isAdmin=!!a.data?.length;fav=new Set((v.data||[]).map(x=>x.formula_id));
   }
   if(!T.some(x=>x.id===secili))secili=T[0]?.id;
@@ -95,7 +125,7 @@ document.addEventListener('submit',async ev=>{
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.t!==undefined){secili=+d.t;$('q').value='';goster()}
-  if(d.fav){const id=+d.fav;if(xeta(await(fav.has(id)?db.from('favorites').delete().eq('formula_id',id):db.from('favorites').insert({formula_id:id})))){fav.has(id)?fav.delete(id):fav.add(id);goster()}}
+  if(d.fav){const id=+d.fav;if(xeta(await(fav.has(id)?db.from('favorites').delete().eq('user_id',user.id).eq('formula_id',id):db.from('favorites').insert({user_id:user.id,formula_id:id})))){fav.has(id)?fav.delete(id):fav.add(id);goster()}}
   if(d.a==='cix')await db.auth.signOut();
   if(d.a==='panel')$('admin').hidden=!$('admin').hidden;
   if(d.a==='unut'){const m=$('em').value;if(!m)return alert('Əvvəlcə emailinizi yazın.');if(xeta(await db.auth.resetPasswordForEmail(m,{redirectTo:location.href.split('#')[0]})))alert('Bərpa linki emailə göndərildi.')}
