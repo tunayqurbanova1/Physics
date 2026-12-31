@@ -168,6 +168,16 @@ document.addEventListener('click',async ev=>{
  if(b.id==='logoutBtn'){await db.auth.signOut();closeAuth();return}
  if(b.id==='accountBtn'){openAuth('login');renderAuth();return}
  if(b.id==='adminToggle'){$('admin').hidden=!$('admin').hidden;$('admin').scrollIntoView({behavior:'smooth'});return}
+ if(b.dataset.adminTab){adminTab=b.dataset.adminTab;renderAdmin();if(adminTab==='users')await loadAdminUsers(1);if(adminTab==='overview')await loadAdminUsers(1,false);return}
+ if(b.dataset.adminPage){await loadAdminUsers(adminPage+(b.dataset.adminPage==='next'?1:-1));return}
+ if(b.dataset.userAction){
+  const id=b.dataset.userId,action=b.dataset.userAction;
+  if(action==='password'){const pw=prompt('İstifadəçi üçün yeni şifrə (ən azı 8 simvol):');if(pw===null)return;if(pw.length<8||pw.length>72)return alert('Şifrə 8-72 simvol olmalıdır.');if(!confirm('Bu istifadəçinin şifrəsini yeniləmək istəyirsən?'))return;const r=await adminCall({action:'set_password',user_id:id,password:pw});if(r)alert('Şifrə yeniləndi.')}
+  if(action==='ban'){const banned=b.dataset.banned!=='1';if(!confirm(banned?'İstifadəçi bloklansın?':'İstifadəçinin bloku açılsın?'))return;const r=await adminCall({action:'set_ban',user_id:id,banned});if(r)await loadAdminUsers(adminPage)}
+  if(action==='role'){const makeAdmin=b.dataset.admin!=='1';if(!confirm(makeAdmin?'Bu istifadəçiyə admin hüququ verilsin?':'Bu istifadəçidən admin hüququ götürülsün?'))return;const r=await adminCall({action:'set_admin',user_id:id,is_admin:makeAdmin});if(r)await loadAdminUsers(adminPage)}
+  if(action==='delete'){if(!confirm('Bu hesab tamamilə silinsin? Bu əməliyyat geri qaytarılmır.'))return;const r=await adminCall({action:'delete_user',user_id:id});if(r)await loadAdminUsers(adminPage)}
+  return
+ }
  if(b.dataset.topic!==undefined){selected=b.dataset.topic;$('q').value='';renderDetail();$('content').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(b.id==='backBtn'){selected=null;renderDetail();$('catalog').scrollIntoView({behavior:'smooth'});return}
  if(b.dataset.fav){if(!user)return openAuth('login');const id=Number(b.dataset.fav);const res=fav.has(id)?await db.from('favorites').delete().eq('user_id',user.id).eq('formula_id',id):await db.from('favorites').insert({user_id:user.id,formula_id:id});if(!error(res)){fav.has(id)?fav.delete(id):fav.add(id);renderDetail()}return}
@@ -175,6 +185,10 @@ document.addEventListener('click',async ev=>{
 });
 document.addEventListener('submit',async ev=>{
  const f=ev.target;ev.preventDefault();
+ if(f.id==='adminCreateUser'){
+  const fd=new FormData(f),username=String(fd.get('username')||'').trim().toLowerCase(),password=String(fd.get('password')||'');
+  const r=await adminCall({action:'create_user',username,password});if(r){alert('İstifadəçi yaradıldı: '+r.username);f.reset();await loadAdminUsers(adminPage)}return
+ }
  if(f.id==='authForm'){
   const username=$('username').value.trim().toLowerCase(),password=$('password').value,register=authMode==='register';
   if(register){try{const r=await fetch('https://euntvfhatqetnlsffafr.supabase.co/functions/v1/username-register',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_ppOMOXfyoTVGsvSXHzwWAQ_aAkDa026'},body:JSON.stringify({username,password})});const result=await r.json();if(!r.ok){alert('Xəta: '+(result.error||'Qeydiyyat alınmadı'));return}}catch(e){alert('Serverlə əlaqə qurulmadı. Bir az sonra yenidən yoxla.');return}}
