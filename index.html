@@ -91,7 +91,7 @@ async function yukle(){
 }
 function hesab(){
   $('auth').innerHTML=user?`<p>${e(user.email)} <button data-a="cix">Çıxış</button> ${isAdmin?'<button data-a="panel">Admin panel</button>':''}</p>`
-  :`<form id="lf"><input type="email" id="em" placeholder="Email" required><input type="password" id="pw" placeholder="Şifrə (ən azı 6 simvol)" minlength="6" required><p><button value="in">Daxil ol</button> <button value="up">Qeydiyyat</button> <button type="button" data-a="unut">Şifrəni unutdum</button></p></form>`;
+  :`<form id="lf"><input type="text" id="em" placeholder="İstifadəçi adı və ya email" autocomplete="username" required><input type="password" id="pw" placeholder="Şifrə" autocomplete="current-password" required><p><button value="in">Daxil ol</button> <button type="button" data-a="unut">Şifrəni unutdum</button></p></form>`;
 }
 function goster(){
   const s=kicik($('q').value.trim());
@@ -128,7 +128,7 @@ document.addEventListener('click',async ev=>{
   if(d.fav){const id=+d.fav;if(xeta(await(fav.has(id)?db.from('favorites').delete().eq('user_id',user.id).eq('formula_id',id):db.from('favorites').insert({user_id:user.id,formula_id:id})))){fav.has(id)?fav.delete(id):fav.add(id);goster()}}
   if(d.a==='cix')await db.auth.signOut();
   if(d.a==='panel')$('admin').hidden=!$('admin').hidden;
-  if(d.a==='unut'){const m=$('em').value;if(!m)return alert('Əvvəlcə emailinizi yazın.');if(xeta(await db.auth.resetPasswordForEmail(m,{redirectTo:location.href.split('#')[0]})))alert('Bərpa linki emailə göndərildi.')}
+  if(d.a==='unut'){const login=$('em').value.trim();const m=login.toLowerCase()==='tunay'?'tunayqurbanova1@gmail.com':login;if(!m)return alert('İstifadəçi adınızı yazın.');if(xeta(await db.auth.resetPasswordForEmail(m,{redirectTo:location.href.split('#')[0]})))alert('Bərpa linki emailə göndərildi.')}
   if(d.a==='sil'&&confirm('Silinsin?')){const f=b.form;if(xeta(await db.from(f.dataset.tb).delete().eq('id',f.dataset.id)))yukle()}
 });
 $('q').oninput=goster;
