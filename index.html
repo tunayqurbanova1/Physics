@@ -79,6 +79,8 @@ const kicik=s=>s.toLocaleLowerCase('az');
 let T=[],F=[],fav=new Set(),user=null,isAdmin=false,secili=null,recoveryMode=false,registerMode=false;
 function xeta(r){if(r.error)alert('Xəta: '+r.error.message);return !r.error}
 async function yukle(){
+  // Giriş/qeydiyyat forması mövzu və düstur sorğularından asılı olmayaraq dərhal göstərilsin.
+  hesab();
   const [t,f]=await Promise.all([db.from('topics').select('*').order('id'),db.from('formulas').select('*').order('id')]);
   if(!xeta(t)||!xeta(f))return;
   T=t.data;F=f.data;fav=new Set();isAdmin=false;
