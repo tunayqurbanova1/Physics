@@ -76,7 +76,7 @@ const db=supabase.createClient('https://euntvfhatqetnlsffafr.supabase.co','sb_pu
 const $=i=>document.getElementById(i);
 const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const kicik=s=>s.toLocaleLowerCase('az');
-let T=[],F=[],fav=new Set(),user=null,isAdmin=false,secili=null,recoveryMode=false;
+let T=[],F=[],fav=new Set(),user=null,isAdmin=false,secili=null,recoveryMode=false,registerMode=false;
 function xeta(r){if(r.error)alert('Xəta: '+r.error.message);return !r.error}
 async function yukle(){
   const [t,f]=await Promise.all([db.from('topics').select('*').order('id'),db.from('formulas').select('*').order('id')]);
@@ -94,8 +94,10 @@ function hesab(){
     $('auth').innerHTML=`<form id="resetForm"><h2>Yeni şifrə təyin et</h2><input id="newpw" type="password" minlength="6" autocomplete="new-password" placeholder="Yeni şifrə (ən azı 6 simvol)" required><input id="newpw2" type="password" minlength="6" autocomplete="new-password" placeholder="Yeni şifrəni təkrar yaz" required><p><button type="submit">Şifrəni yenilə</button></p></form>`;
     return;
   }
-  $('auth').innerHTML=user?`<p>${e(user.email)} <button data-a="cix">Çıxış</button> ${isAdmin?'<button data-a="panel">Admin panel</button>':''}</p>`
-  :`<form id="lf"><input type="text" id="em" placeholder="İstifadəçi adı və ya email" autocomplete="username" required><input type="password" id="pw" placeholder="Şifrə" autocomplete="current-password" required><p><button value="in">Daxil ol</button> <button type="button" data-a="unut">Şifrəni unutdum</button></p></form>`;
+  $('auth').innerHTML=user?`<p>${e(user.user_metadata?.username||user.email?.split('@')[0]||'İstifadəçi')} <button data-a="cix">Çıxış</button> ${isAdmin?'<button data-a="panel">Admin panel</button>':''}</p>`
+  :registerMode
+    ? `<form id="lf"><h3>Qeydiyyat</h3><input type="text" id="em" placeholder="Yeni username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" required><input type="password" id="pw" placeholder="Şifrə (ən azı 8 simvol)" autocomplete="new-password" minlength="8" required><p><button value="up">Hesab yarat</button> <button type="button" data-a="regcancel">Geri</button></p></form>`
+    : `<form id="lf"><input type="text" id="em" placeholder="Username" autocomplete="username" required><input type="password" id="pw" placeholder="Şifrə" autocomplete="current-password" required><p><button value="in">Daxil ol</button> <button type="button" data-a="reg">Qeydiyyatdan keç</button></p></form>`;
 }
 function goster(){
   const s=kicik($('q').value.trim());
@@ -126,9 +128,23 @@ document.addEventListener('submit',async ev=>{
     return;
   }
   if(f.id==='lf'){
-    const c={email:$('em').value,password:$('pw').value};
-    if(ev.submitter?.value==='up'){if(xeta(await db.auth.signUp(c)))alert('Emailinizi yoxlayıb qeydiyyatı təsdiqləyin.')}
-    else xeta(await db.auth.signInWithPassword(c));
+    const username=$('em').value.trim().toLowerCase(),password=$('pw').value;
+    if(ev.submitter?.value==='up'){
+      const r=await fetch('https://euntvfhatqetnlsffafr.supabase.co/functions/v1/username-register',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':'sb_publishable_ppOMOXfyoTVGsvSXHzwWAQ_aAkDa026'},
+        body:JSON.stringify({username,password})
+      });
+      const result=await r.json();
+      if(!r.ok){alert('Xəta: '+(result.error||'Qeydiyyat alınmadı'));return;}
+      const login=await db.auth.signInWithPassword({email:username+'@users.physics.invalid',password});
+      if(xeta(login))return;
+      registerMode=false;
+      alert('Hesab yaradıldı! Xoş gəldin, '+username+'.');
+    } else {
+      const email=username.includes('@')?username:(username==='tunay'?'tunayqurbanova1@gmail.com':username+'@users.physics.invalid');
+      xeta(await db.auth.signInWithPassword({email,password}));
+    }
     return;
   }
   const v=Object.fromEntries(new FormData(f)),t=db.from(f.dataset.tb);
@@ -140,7 +156,8 @@ document.addEventListener('click',async ev=>{
   if(d.fav){const id=+d.fav;if(xeta(await(fav.has(id)?db.from('favorites').delete().eq('user_id',user.id).eq('formula_id',id):db.from('favorites').insert({user_id:user.id,formula_id:id})))){fav.has(id)?fav.delete(id):fav.add(id);goster()}}
   if(d.a==='cix')await db.auth.signOut();
   if(d.a==='panel')$('admin').hidden=!$('admin').hidden;
-  if(d.a==='unut'){const login=$('em').value.trim();const m=login.toLowerCase()==='tunay'?'tunayqurbanova1@gmail.com':login;if(!m)return alert('İstifadəçi adınızı yazın.');if(xeta(await db.auth.resetPasswordForEmail(m,{redirectTo:'https://tunayqurbanova1.github.io/Physics/'})))alert('Bərpa linki emailə göndərildi.')}
+  if(d.a==='reg'){registerMode=true;hesab()}
+  if(d.a==='regcancel'){registerMode=false;hesab()}
   if(d.a==='sil'&&confirm('Silinsin?')){const f=b.form;if(xeta(await db.from(f.dataset.tb).delete().eq('id',f.dataset.id)))yukle()}
 });
 $('q').oninput=goster;
