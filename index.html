@@ -267,7 +267,7 @@ function setPhysicaTheme(index){
 const db=supabase.createClient('https://euntvfhatqetnlsffafr.supabase.co','sb_publishable_ppOMOXfyoTVGsvSXHzwWAQ_aAkDa026');
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), low=s=>String(s??'').toLocaleLowerCase('az');
 let T=[],F=[],L=[],fav=new Set(),user=null,isAdmin=false,selected=null,authMode='login',recoveryMode=false,lessonLevel='abituriyent';
-let Q=[],quizTopic=null,quizPool=[],quizIndex=0,quizPicked=null,quizScore=0,quizAnswers=[],quizRewardPending=false,quizRewardSent=false,quizRewardData=null,quizRewardError='';
+let Q=[],quizTopic=null,quizPool=[],quizIndex=0,quizPicked=null,quizScore=0,quizAnswers=[],quizRewardPending=false,quizRewardSent=false,quizRewardData=null,quizRewardError='',quizAttemptToken=0;
 let arenaProfile=null,arenaInventory=new Set(),arenaLeaderboard=[],activeDuelId=null,duelPollTimer=null,duelLastState=null,arenaLoading=false;
 const AVATARS=[['🧑‍🚀','Kosmonavt'],['👩‍🚀','Ulduz qızı'],['👨‍🚀','Ulduz oğlanı'],['🤖','Robot'],['👾','Piksel yadplanetli'],['🦊','Tülkü'],['🐼','Panda'],['🐯','Pələng'],['🦁','Şir'],['🐺','Canavar'],['🐸','Qurbağa'],['🐙','Ahtapot'],['🐉','Əjdaha'],['🦄','Unicorn'],['🧙🏻','Sehrbaz'],['🧝🏻','Elf'],['🧛🏻','Vampir'],['🥷','Ninja'],['🧑‍🔬','Alim'],['🦸🏻‍♀️','Superqəhrəman'],['🦸🏻‍♂️','Qəhrəman'],['🧑‍🎤','Musiqiçi'],['🧑‍🚀','Astronom'],['🐱','Pişik'],['🐨','Koala'],['🦉','Bayquş'],['🦋','Kəpənək'],['🐬','Delfin'],['🦖','Dinozavr'],['🧞','Cin']];
 const palettes=[['#7d9cff','#7d9cff20','✧','Hərəkət və qüvvə'],['#5edfd1','#5edfd120','◉','Enerji və qarşılıqlı təsir'],['#b28cff','#b28cff20','⌁','Təbiətin qanunları'],['#ffbd78','#ffbd7820','☼','İşıq və dalğalar'],['#f18fb7','#f18fb720','◇','Maddənin quruluşu'],['#79c5ff','#79c5ff20','⌬','Elektrik və maqnetizm']];
@@ -360,7 +360,7 @@ function renderQuiz(){
  if(quizIndex>=items.length){
   if(user&&!quizRewardSent&&!quizRewardPending&&quizAnswers.length){quizRewardPending=true;saveQuizRewards()}
   const percent=Math.round(quizScore/items.length*100);
-  const reward=quizRewardPending?'<div class="quiz-explain">🏅 Xallar hesablanır...</div>':quizRewardData?'<div class="quiz-explain"><b>+'+quizRewardData.points_earned+' xal qazandın!</b><br>Bu testdə '+quizRewardData.correct+' düzgün cavabın var. Xal yalnız ilk dəfə düzgün cavablandırdığın suallara verilir. Hazırkı balans: '+quizRewardData.points+' xal.</div>':!user?'<div class="quiz-explain">Xal toplamaq üçün hesabına daxil ol.</div>':quizRewardError?'<div class="quiz-explain">'+esc(quizRewardError)+' <button class="ghost" data-quiz-reward-retry>Təkrar yoxla</button></div>':'';
+  const reward=quizRewardPending?'<div class="quiz-explain">🏅 Xallar hesablanır...</div>':quizRewardData?'<div class="quiz-explain"><b>'+(quizRewardData.points_earned>0?'+'+quizRewardData.points_earned+' xal qazandın!':'Bu suallar üçün əvvəl xal qazanmısan.')+'</b><br>Bu testdə '+quizRewardData.correct+' düzgün cavabın var. Hazırkı balans: '+quizRewardData.points+' xal.</div>':!user?'<div class="quiz-explain">Xal toplamaq üçün <button class="ghost" data-open-auth="login">hesabına daxil ol</button>.</div>':quizRewardError?'<div class="quiz-explain">'+esc(quizRewardError)+' <button class="ghost" data-quiz-reward-retry>Təkrar yoxla</button></div>':'';
   stage.innerHTML='<div class="quiz-shell"><div class="kicker">SINAQ TAMAMLANDI</div><h2>Nəticən: '+quizScore+' / '+items.length+'</h2><p class="hero-copy">Düzgün cavab faizi: '+percent+'%</p><div class="quiz-explain">'+(percent>=80?'Əla nəticə! Bu mövzuları yaxşı mənimsəmisən.':percent>=50?'Yaxşı cəhddir. Səhv etdiyin sualların izahlarını təkrar et.':'Mövzuları yenidən oxu və təkrar sınaqdan keç.')+'</div>'+reward+'<div class="quiz-actions"><button class="ghost" data-quiz-back>← Mövzulara qayıt</button><button class="primary" data-quiz-restart>Yenidən həll et ↻</button></div></div>';return
  }
  const x=items[quizIndex];let opts=[];try{opts=Array.isArray(x.options)?x.options:JSON.parse(x.options||'[]')}catch(e){opts=[]}
@@ -474,14 +474,16 @@ function renderDuelState(d){
  stage.innerHTML='<div class="duel-status">'+versus+'<div class="quiz-top"><span>RAUND '+d.round_index+' / '+d.total_rounds+'</span><span>'+(d.my_answered?'Cavabın qeydə alındı':'Cavabını seç')+'</span><span>'+(d.opponent_answered?'Rəqib cavab verdi':'Rəqib düşünür...')+'</span></div><div class="duel-question">'+esc(q.question)+'</div><div class="duel-options">'+opts.map((o,i)=>'<button type="button" data-duel-answer="'+i+'" '+(d.my_answered?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join('')+'</div>'+(d.my_answered?'<p style="margin:12px 0 0;color:var(--theme-accent)">✓ Cavab göndərildi. Rəqibin cavabı gözlənilir.</p>':'')+'</div>';
 }
 async function saveQuizRewards(){
+ const token=quizAttemptToken,answers=quizAnswers.map(a=>({...a}));
  try{
-  const {data,error:e}=await db.rpc('submit_quiz_rewards',{p_answers:quizAnswers});
+  const {data,error:e}=await db.rpc('submit_quiz_rewards',{p_answers:answers});
+  if(token!==quizAttemptToken)return;
   quizRewardPending=false;
   if(e)throw e;
   if(!data?.ok)throw new Error(data?.error||'Xal hesablanmadı.');
   quizRewardData=data;quizRewardSent=true;quizRewardError='';
- }catch(e){quizRewardPending=false;quizRewardError='Xal yazılmadı: '+(e.message||e)}
- if(quizIndex>=quizPool.length)renderQuiz();
+ }catch(e){if(token!==quizAttemptToken)return;quizRewardPending=false;quizRewardError='Xal yazılmadı: '+(e.message||e)}
+ if(token===quizAttemptToken&&quizIndex>=quizPool.length)renderQuiz();
 }
 async function load(){
  renderAuth();renderTop();
@@ -526,7 +528,7 @@ document.addEventListener('click',async ev=>{
   if(action==='delete'){if(!confirm('Bu hesab tamamilə silinsin? Bu əməliyyat geri qaytarılmır.'))return;const r=await adminCall({action:'delete_user',user_id:id});if(r)await loadAdminUsers(adminPage)}
   return
  }
- if(b.hasAttribute('data-quiz-topic')){const topicId=b.getAttribute('data-quiz-topic');quizTopic=topicId;quizPool=shuffleItems(Q.filter(x=>String(x.topic_id)===String(topicId)));quizIndex=0;quizPicked=null;quizScore=0;quizAnswers=[];quizRewardPending=false;quizRewardSent=false;quizRewardData=null;quizRewardError='';switchPage('questions');renderQuestionLibrary();$('quizStage')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(b.hasAttribute('data-quiz-topic')){const topicId=b.getAttribute('data-quiz-topic');quizTopic=topicId;quizPool=shuffleItems(Q.filter(x=>String(x.topic_id)===String(topicId)));quizIndex=0;quizPicked=null;quizScore=0;quizAnswers=[];quizRewardPending=false;quizRewardSent=false;quizRewardData=null;quizRewardError='';quizAttemptToken++;switchPage('questions');renderQuestionLibrary();$('quizStage')?.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(b.hasAttribute('data-quiz-mixed')){quizTopic='mixed';quizPool=shuffleItems(Q).slice(0,Math.min(20,Q.length));quizIndex=0;quizPicked=null;quizScore=0;quizAnswers=[];quizRewardPending=false;quizRewardSent=false;quizRewardData=null;quizRewardError='';switchPage('questions');renderQuestionLibrary();$('quizStage')?.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(b.dataset.answer!==undefined&&quizPicked===null){const x=quizPool[quizIndex];if(!x)return;quizPicked=Number(b.dataset.answer);quizAnswers.push({question_id:Number(x.id),answer_index:quizPicked});if(quizPicked===Number(x.answer_index))quizScore++;renderQuiz();return}
  if(b.hasAttribute('data-quiz-next')){quizIndex++;quizPicked=null;renderQuiz();return}
