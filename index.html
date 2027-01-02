@@ -423,13 +423,14 @@ async function loadAdminLogs(){
  el.innerHTML=(data.logs||[]).length?data.logs.map(x=>'<div class="admin-log"><small>'+new Date(x.created_at).toLocaleString('az-AZ')+'</small><strong>'+esc(x.action)+'</strong><small>'+esc(x.target_user_id||'Sistem')+'</small></div>').join(''):'Hələ admin əməliyyatı qeydə alınmayıb.';
 }
 
+function playerUsername(){const raw=user?.user_metadata?.username||user?.email?.split('@')[0]||'player';return String(raw).toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,24)||'player'}
 function avatarCost(id){return id===1?0:40+((id-2)%5)*20}
 function avatarLook(id){return AVATARS[id-1]||AVATARS[0]}
 function avatarHTML(id,small=false){const a=avatarLook(id),n=id;return '<div class="avatar-orb '+(small?'small':'')+'" style="--avatar-a:'+['#177b9b','#2256a1','#6a3eaa','#9d477e','#24765f'][n%5]+';--avatar-b:'+['#6538a9','#0b7f92','#9e4b6c','#375ca5','#99652b'][n%5]+'">'+a[0]+'</div>'}
 function arenaNotice(message){const el=$('arenaNotice');if(el){el.textContent=message;el.classList.add('show')}}
 async function loadArenaData(){
  if(!user)return;
- const username=user.user_metadata?.username||'player';
+ const username=playerUsername();
  const init=await db.rpc('get_or_create_player_profile',{p_username:username});
  if(init.error)throw init.error;
  const [profile,inventory,leaders,ongoing]=await Promise.all([
@@ -509,7 +510,7 @@ document.addEventListener('click',async ev=>{
   const id=Number(b.getAttribute('data-avatar-select'));const {error:e}=await db.rpc('select_player_avatar',{p_avatar_id:id});if(e){arenaNotice(e.message);return}await renderArena();return
  }
  if(b.hasAttribute('data-duel-find')){
-  if(!user)return openAuth('login');const {data,error:e}=await db.rpc('duel_find_match',{p_username:user.user_metadata?.username||'player'});if(e){arenaNotice(e.message);return}activeDuelId=data.match_id;await pollDuelOnce();if(activeDuelId)startDuelPolling();return
+  if(!user)return openAuth('login');const {data,error:e}=await db.rpc('duel_find_match',{p_username:playerUsername()});if(e){arenaNotice(e.message);return}activeDuelId=data.match_id;await pollDuelOnce();if(activeDuelId)startDuelPolling();return
  }
  if(b.hasAttribute('data-duel-cancel')){
   if(!activeDuelId)return;const {error:e}=await db.rpc('duel_cancel_waiting',{p_match_id:activeDuelId});if(e){arenaNotice(e.message);return}stopDuelPolling();activeDuelId=null;const stage=$('duelStage');if(stage)stage.innerHTML='<div class="duel-status">Duel axtarışı dayandırıldı.</div>';return
