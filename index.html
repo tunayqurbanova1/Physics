@@ -71,6 +71,9 @@ body:before{background:radial-gradient(ellipse at 12% 4%,var(--theme-glow),trans
 .theme-picker:focus{border-color:var(--theme-accent)}
 #introSplash{position:fixed;inset:0;z-index:1000;background:#050812;display:grid;place-items:center;transition:opacity .65s ease,visibility .65s ease}
 #introSplash.done{opacity:0;visibility:hidden;pointer-events:none}
+/* Fail-safe: never let a blocked JavaScript/CDN request trap visitors on the intro screen. */
+#introSplash{animation:physicaSplashFailsafe 0s 7s forwards}
+@keyframes physicaSplashFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 .intro-inner{text-align:center;animation:introRise 1s cubic-bezier(.2,.8,.2,1) both}
 .intro-inner .physica-logo{width:min(190px,42vw);height:auto;margin:auto;filter:drop-shadow(0 0 28px #22dbe8aa)}
 .intro-word{font:700 clamp(23px,5vw,34px) 'Space Grotesk';letter-spacing:.28em;margin-top:12px;background:linear-gradient(90deg,#20dce4,#648eff,#bd39f4);background-clip:text;-webkit-background-clip:text;color:transparent}
