@@ -122,6 +122,60 @@ body> :not(#spaceCanvas):not(#introSplash):not(#auth){position:relative;z-index:
 @media(max-width:600px){.intro-formulas{opacity:.24}.intro-inner .physica-logo{width:min(210px,56vw)!important}}
 @media(prefers-reduced-motion:reduce){#spaceCanvas{opacity:.45!important}body:before,#introSplash:before,#introSplash:after,.intro-inner .physica-logo,.intro-formulas span{animation:none!important}}
 
+
+/* PHYSICA player profiles, collectible avatars and live quiz duels */
+.arena-section{min-height:65vh}
+.arena-live{display:inline-flex;align-items:center;gap:8px;border:1px solid #4ce0bb42;background:#39d7a510;border-radius:30px;padding:8px 12px;color:#75e6c6;font-size:10px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.arena-live i{width:7px;height:7px;background:#50e0ad;border-radius:50%;box-shadow:0 0 13px #50e0ad;animation:arenaPulse 1.5s infinite}
+@keyframes arenaPulse{50%{opacity:.3;transform:scale(.7)}}
+.arena-loading,.arena-empty{padding:30px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);text-align:center}
+.arena-profile{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:25px;border:1px solid color-mix(in srgb,var(--theme-accent) 30%,var(--line));border-radius:23px;background:radial-gradient(circle at 10% 0,color-mix(in srgb,var(--theme-accent) 18%,transparent),transparent 45%),linear-gradient(135deg,#14213aee,#0d1529ee);margin-bottom:18px}
+.arena-profile-main{display:flex;align-items:center;gap:17px;min-width:0}
+.avatar-orb{width:78px;height:78px;flex:0 0 78px;display:grid;place-items:center;border-radius:24px;border:1px solid color-mix(in srgb,var(--theme-accent) 48%,transparent);background:radial-gradient(circle at 32% 25%,#ffffff30,transparent 48%),linear-gradient(140deg,color-mix(in srgb,var(--theme-accent) 35%,#152442),color-mix(in srgb,var(--theme-accent2) 38%,#11182b));box-shadow:0 0 35px color-mix(in srgb,var(--theme-accent) 18%,transparent),inset 0 0 20px #ffffff0c;font-size:39px}
+.avatar-orb.small{width:42px;height:42px;flex-basis:42px;border-radius:13px;font-size:22px}
+.arena-profile h3{font:700 23px 'Space Grotesk';margin:0 0 3px;overflow-wrap:anywhere}
+.arena-profile p{font-size:12px;color:var(--muted);margin:0}
+.arena-stats{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.arena-stat{min-width:86px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;text-align:center}
+.arena-stat strong{display:block;font:700 21px 'Space Grotesk';color:var(--theme-accent)}
+.arena-stat span{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.08em}
+.arena-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:17px;align-items:start}
+.arena-panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#111d32f2,#0b1427f2);padding:21px;min-width:0;margin-bottom:16px}
+.arena-panel h3{font:600 20px 'Space Grotesk';margin:0 0 5px}
+.arena-sub{font-size:12px;color:var(--muted);margin:0 0 17px}
+.avatar-shop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.avatar-item{min-width:0;border:1px solid var(--line);border-radius:15px;padding:11px 7px;background:#ffffff05;text-align:center;transition:.2s}
+.avatar-item:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--theme-accent) 65%,transparent);background:#ffffff0c}
+.avatar-item.selected{border-color:var(--theme-accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--theme-accent) 35%,transparent),0 0 22px color-mix(in srgb,var(--theme-accent) 15%,transparent)}
+.avatar-art{width:52px;height:52px;margin:0 auto 7px;border-radius:17px;display:grid;place-items:center;font-size:29px;background:linear-gradient(140deg,var(--avatar-a),var(--avatar-b));box-shadow:inset 0 0 15px #ffffff20}
+.avatar-item b{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avatar-item small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.avatar-item button{width:100%;margin-top:7px;border:1px solid var(--line);border-radius:8px;background:#ffffff09;padding:6px 3px;font-size:9px;font-weight:800}
+.avatar-item button:hover{border-color:var(--theme-accent);color:var(--theme-accent)}
+.arena-leaderboard{display:grid;gap:8px}
+.leader-row{display:grid;grid-template-columns:25px 36px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px;border:1px solid var(--line);border-radius:12px;background:#ffffff04}
+.leader-rank{font:700 12px 'Space Grotesk';color:var(--muted);text-align:center}
+.leader-row b{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leader-row small{color:var(--muted);font-size:9px}
+.leader-points{font:700 12px 'Space Grotesk';color:var(--theme-accent);white-space:nowrap}
+.arena-notice{display:none;margin:0 0 14px;padding:11px 13px;border-radius:12px;border:1px solid #50d6a344;background:#50d6a30c;color:#b9f5dc;font-size:12px}
+.arena-notice.show{display:block}
+.duel-card{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--theme-accent2) 35%,var(--line));border-radius:20px;padding:20px;background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--theme-accent2) 24%,transparent),transparent 45%),linear-gradient(135deg,#171832,#0d162a)}
+.duel-card:after{content:"VS";position:absolute;right:17px;top:4px;font:700 52px 'Space Grotesk';color:#ffffff08;pointer-events:none}
+.duel-card h3{font:700 22px 'Space Grotesk';margin:0 0 5px}
+.duel-card p{color:var(--muted);font-size:12px;max-width:440px}
+.duel-card .primary{position:relative;z-index:1}
+.duel-status{margin-top:13px;padding:13px;border-radius:13px;border:1px solid var(--line);background:#070d1b77;color:#d5e1f8;font-size:12px}
+.duel-versus{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:12px 0 18px}
+.duel-player{text-align:center;min-width:0}.duel-player .avatar-orb{margin:0 auto 7px}.duel-player b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duel-score{font:700 27px 'Space Grotesk';color:var(--theme-accent)}
+.duel-question{font:600 19px/1.5 'Space Grotesk';margin:15px 0}
+.duel-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.duel-options button{border:1px solid var(--line);border-radius:12px;background:#ffffff08;text-align:left;padding:12px;font-size:12px}
+.duel-options button:hover:not(:disabled){border-color:var(--theme-accent);background:color-mix(in srgb,var(--theme-accent) 10%,transparent)}
+.duel-options button:disabled{opacity:.65;cursor:default}
+@media(max-width:850px){.arena-grid{grid-template-columns:1fr}.arena-profile{grid-template-columns:1fr}.arena-stats{justify-content:flex-start}}
+@media(max-width:560px){.arena-profile{padding:17px}.arena-profile-main{gap:11px}.avatar-orb{width:61px;height:61px;flex-basis:61px;font-size:31px;border-radius:19px}.arena-profile h3{font-size:19px}.arena-stat{min-width:72px;padding:10px}.avatar-shop{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.arena-panel{padding:15px}.duel-options{grid-template-columns:1fr}.duel-card{padding:16px}}
+
 </style>
 </head>
 <body>
@@ -129,7 +183,7 @@ body> :not(#spaceCanvas):not(#introSplash):not(#auth){position:relative;z-index:
 <div id="introSplash" aria-hidden="true"><div class="intro-formulas"><span>F = ma</span><span>E = mc²</span><span>λ = h / p</span><span>∇ × E = −∂B / ∂t</span></div><div class="intro-inner"><svg class="physica-logo" viewBox="0 0 160 160" role="img" aria-label="PHYSICA atom loqosu"><defs><linearGradient id="plg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08f4ff"/><stop offset=".48" stop-color="#238cff"/><stop offset="1" stop-color="#d52cff"/></linearGradient><radialGradient id="plcore"><stop stop-color="#b7ffff"/><stop offset=".38" stop-color="#16caff"/><stop offset=".78" stop-color="#593dff"/><stop offset="1" stop-color="#d52cff"/></radialGradient><filter id="plglow"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M80 5 127 32 151 46 151 114 80 155 9 114 9 46 33 32" fill="none" stroke="url(#plg)" stroke-width="4" stroke-linejoin="round" opacity=".95"/><path d="M80 17 118 39 139 51 139 109 80 143 21 109 21 51 42 39" fill="none" stroke="url(#plg)" stroke-width="1.5" opacity=".55"/><g fill="none" stroke="url(#plg)" stroke-width="3.4" filter="url(#plglow)"><ellipse cx="80" cy="80" rx="68" ry="25" transform="rotate(30 80 80)"/><ellipse cx="80" cy="80" rx="68" ry="25" transform="rotate(-30 80 80)"/><ellipse cx="80" cy="80" rx="68" ry="25" transform="rotate(90 80 80)"/></g><path d="M2 80 Q25 57 45 80 T80 80 T115 80 T158 80" fill="none" stroke="url(#plg)" stroke-width="2.7" filter="url(#plglow)"/><g fill="url(#plcore)" stroke="#8efaff" stroke-width="1.2" filter="url(#plglow)"><circle cx="80" cy="80" r="13"/><circle cx="106" cy="48" r="5.8"/><circle cx="118" cy="61" r="5.4"/><circle cx="70" cy="137" r="5.2"/></g></svg><div class="intro-word">PHYSICA</div><div class="intro-sub">ELMİN SƏRHƏDLƏRİNİ KƏŞF ET</div></div></div>
 <header class="topbar"><div class="wrap topinner">
 <a class="brand" href="#" aria-label="PHYSICA ana səhifə"><span class="brandmark"><svg class="physica-logo" viewBox="0 0 160 160" role="img" aria-label="PHYSICA atom loqosu"><defs><linearGradient id="plg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08f4ff"/><stop offset=".48" stop-color="#238cff"/><stop offset="1" stop-color="#d52cff"/></linearGradient><radialGradient id="plcore"><stop stop-color="#b7ffff"/><stop offset=".38" stop-color="#16caff"/><stop offset=".78" stop-color="#593dff"/><stop offset="1" stop-color="#d52cff"/></radialGradient><filter id="plglow"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M80 5 127 32 151 46 151 114 80 155 9 114 9 46 33 32" fill="none" stroke="url(#plg)" stroke-width="4" stroke-linejoin="round" opacity=".95"/><path d="M80 17 118 39 139 51 139 109 80 143 21 109 21 51 42 39" fill="none" stroke="url(#plg)" stroke-width="1.5" opacity=".55"/><g fill="none" stroke="url(#plg)" stroke-width="3.4" filter="url(#plglow)"><ellipse cx="80" cy="80" rx="68" ry="25" transform="rotate(30 80 80)"/><ellipse cx="80" cy="80" rx="68" ry="25" transform="rotate(-30 80 80)"/><ellipse cx="80" cy="80" rx="68" ry="25" transform="rotate(90 80 80)"/></g><path d="M2 80 Q25 57 45 80 T80 80 T115 80 T158 80" fill="none" stroke="url(#plg)" stroke-width="2.7" filter="url(#plglow)"/><g fill="url(#plcore)" stroke="#8efaff" stroke-width="1.2" filter="url(#plglow)"><circle cx="80" cy="80" r="13"/><circle cx="106" cy="48" r="5.8"/><circle cx="118" cy="61" r="5.4"/><circle cx="70" cy="137" r="5.2"/></g></svg></span> PHYSICA</a>
-<nav class="navlinks" id="mainTabs" aria-label="Əsas bölmələr"><button type="button" class="active" data-page="home">Ana səhifə</button><button type="button" data-page="learn">Öyrən</button><button type="button" data-page="formulas">Formullar</button><button type="button" data-page="symbols">İşarələr</button><button type="button" data-page="questions">Suallar</button><button type="button" data-page="lab">Laboratoriya</button><button type="button" data-page="admin" id="adminNav" hidden>Admin paneli</button></nav>
+<nav class="navlinks" id="mainTabs" aria-label="Əsas bölmələr"><button type="button" class="active" data-page="home">Ana səhifə</button><button type="button" data-page="learn">Öyrən</button><button type="button" data-page="formulas">Formullar</button><button type="button" data-page="symbols">İşarələr</button><button type="button" data-page="questions">Suallar</button><button type="button" data-page="lab">Laboratoriya</button><button type="button" data-page="arena">Duel Arenası</button><button type="button" data-page="admin" id="adminNav" hidden>Admin paneli</button></nav>
 <select class="theme-picker" id="themePicker" aria-label="Sayt mövzusu" title="45 rəng mövzusu"><option value="0">🎨 Mövzular · 45</option></select>
 <div class="top-actions" id="topActions"><button class="ghost" data-open-auth="login">Daxil ol</button><button class="primary" data-open-auth="register">Başla <span>↗</span></button></div>
 </div></header>
@@ -149,6 +203,11 @@ body> :not(#spaceCanvas):not(#introSplash):not(#auth){position:relative;z-index:
 </div><div class="page-view" id="formulasPage" data-page-view="formulas" hidden><section class="catalog"><div class="section-head"><div><div class="kicker">FORMUL KİTABXANASI</div><h2>Bütün formullar</h2><p>Mövzuya görə formulları seç və izahlarını oxu.</p></div><label class="searchbox"><span>⌕</span><input id="formulaQ" type="search" placeholder="Formula axtar..." aria-label="Formula axtar"></label></div><div class="topic-grid" id="formulaTopicGrid"></div></section></div><div class="page-view" id="symbolsPage" data-page-view="symbols" hidden><section class="catalog"><div class="section-head"><div><div class="kicker">FİZİKANIN DİLİ</div><h2>Fiziki işarələr lüğəti</h2><p>İşarənin necə oxunduğunu, nəyi ifadə etdiyini və harada istifadə olunduğunu öyrən.</p></div><label class="searchbox"><span>⌕</span><input id="symbolQ" type="search" placeholder="Məsələn: nü, sıxlıq, Δ..." aria-label="İşarə axtar"></label></div><div class="symbol-legend" id="symbolLegend"></div></section></div>
 <div class="page-view" id="questionsPage" data-page-view="questions" hidden><section class="catalog"><div class="section-head"><div><div class="kicker">YOXLAMA VƏ MƏŞQ · <span id="questionTotal">232</span> SUAL</div><h2>Sual bankı</h2><p>29 mövzu üzrə testlər, qarışıq sınaq, dərhal cavab yoxlaması və izahlı həllər.</p></div><div class="question-tools"><label class="searchbox"><span>⌕</span><input id="questionQ" type="search" placeholder="Mövzu, sual və ya düstur axtar..." aria-label="Sual axtar"></label><button class="primary" type="button" data-quiz-mixed>Qarışıq sınaq · 20 sual ↗</button></div></div><div id="questionLibrary" class="topic-grid"></div><div id="quizStage" hidden></div></section></div>
 <div class="page-view" id="labPage" data-page-view="lab" hidden><section class="catalog"><div class="section-head"><div><div class="kicker">PHYSICA INTERACTIVE LAB</div><h2>Mexanika laboratoriyası</h2><p>Parametrləri dəyiş və fiziki nəticənin necə dəyişdiyini canlı izlə.</p></div></div><div id="mechanicsLab"></div></section></div>
+<div class="page-view" id="arenaPage" data-page-view="arena" hidden>
+<section class="catalog arena-section">
+ <div class="section-head"><div><div class="kicker">PHYSICA GAME CENTER</div><h2>Oyun arenası</h2><p>Biliklərini xal ilə mükafatlandır, avatarını yarat və digər oyunçularla duel et.</p></div><span class="arena-live"><i></i> CANLI RƏQABƏT</span></div>
+ <div id="arenaContent"><div class="arena-loading">Arena yüklənir...</div></div>
+</section></div>
 <div class="page-view" id="adminPage" data-page-view="admin" hidden><section id="admin" hidden></section></div>
 <footer><div class="footerinner"><div class="footbrand"><svg class="physica-logo" viewBox="0 0 160 160" role="img" aria-label="PHYSICA atom loqosu"><defs><linearGradient id="plg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08f4ff"/><stop offset=".48" stop-color="#238cff"/><stop offset="1" stop-color="#d52cff"/></linearGradient><radialGradient id="plcore"><stop stop-color="#b7ffff"/><stop offset=".38" stop-color="#16caff"/><stop offset=".78" stop-color="#593dff"/><stop offset="1" stop-color="#d52cff"/></radialGradient><filter id="plglow"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M80 5 127 32 151 46 151 114 80 155 9 114 9 46 33 32" fill="none" stroke="url(#plg)" stroke-width="4" stroke-linejoin="round" opacity=".95"/><path d="M80 17 118 39 139 51 139 109 80 143 21 109 21 51 42 39" fill="none" stroke="url(#plg)" stroke-width="1.5" opacity=".55"/><g fill="none" stroke="url(#plg)" stroke-width="3.4" filter="url(#plglow)"><ellipse cx="80" cy="80" rx="68" ry="25" transform="rotate(30 80 80)"/><ellipse cx="80" cy="80" rx="68" ry="25" transform="rotate(-30 80 80)"/><ellipse cx="80" cy="80" rx="68" ry="25" transform="rotate(90 80 80)"/></g><path d="M2 80 Q25 57 45 80 T80 80 T115 80 T158 80" fill="none" stroke="url(#plg)" stroke-width="2.7" filter="url(#plglow)"/><g fill="url(#plcore)" stroke="#8efaff" stroke-width="1.2" filter="url(#plglow)"><circle cx="80" cy="80" r="13"/><circle cx="106" cy="48" r="5.8"/><circle cx="118" cy="61" r="5.4"/><circle cx="70" cy="137" r="5.2"/></g></svg> PHYSICA</div><div>Fizika — sual verməkdən qorxma, kəşf etməyə başla.</div><div>© 2026 Physica</div></div></footer>
 </div>
@@ -208,7 +267,9 @@ function setPhysicaTheme(index){
 const db=supabase.createClient('https://euntvfhatqetnlsffafr.supabase.co','sb_publishable_ppOMOXfyoTVGsvSXHzwWAQ_aAkDa026');
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), low=s=>String(s??'').toLocaleLowerCase('az');
 let T=[],F=[],L=[],fav=new Set(),user=null,isAdmin=false,selected=null,authMode='login',recoveryMode=false,lessonLevel='abituriyent';
-let Q=[],quizTopic=null,quizPool=[],quizIndex=0,quizPicked=null,quizScore=0;
+let Q=[],quizTopic=null,quizPool=[],quizIndex=0,quizPicked=null,quizScore=0,quizAnswers=[],quizRewardPending=false,quizRewardSent=false,quizRewardData=null,quizRewardError='';
+let arenaProfile=null,arenaInventory=new Set(),arenaLeaderboard=[],activeDuelId=null,duelPollTimer=null,duelLastState=null,arenaLoading=false;
+const AVATARS=[['🧑‍🚀','Kosmonavt'],['👩‍🚀','Ulduz qızı'],['👨‍🚀','Ulduz oğlanı'],['🤖','Robot'],['👾','Piksel yadplanetli'],['🦊','Tülkü'],['🐼','Panda'],['🐯','Pələng'],['🦁','Şir'],['🐺','Canavar'],['🐸','Qurbağa'],['🐙','Ahtapot'],['🐉','Əjdaha'],['🦄','Unicorn'],['🧙🏻','Sehrbaz'],['🧝🏻','Elf'],['🧛🏻','Vampir'],['🥷','Ninja'],['🧑‍🔬','Alim'],['🦸🏻‍♀️','Superqəhrəman'],['🦸🏻‍♂️','Qəhrəman'],['🧑‍🎤','Musiqiçi'],['🧑‍🚀','Astronom'],['🐱','Pişik'],['🐨','Koala'],['🦉','Bayquş'],['🦋','Kəpənək'],['🐬','Delfin'],['🦖','Dinozavr'],['🧞','Cin']];
 const palettes=[['#7d9cff','#7d9cff20','✧','Hərəkət və qüvvə'],['#5edfd1','#5edfd120','◉','Enerji və qarşılıqlı təsir'],['#b28cff','#b28cff20','⌁','Təbiətin qanunları'],['#ffbd78','#ffbd7820','☼','İşıq və dalğalar'],['#f18fb7','#f18fb720','◇','Maddənin quruluşu'],['#79c5ff','#79c5ff20','⌬','Elektrik və maqnetizm']];
 function error(r){if(r?.error){alert('Xəta: '+r.error.message);return true}return false}
 function iconFor(i){return palettes[i%palettes.length]}
@@ -223,7 +284,7 @@ function openAuth(mode){authMode=mode||'login';recoveryMode=false;renderAuth();$
 function closeAuth(){$('auth').classList.remove('open')}
 function renderTop(){const a=$('topActions');$('adminNav').hidden=!isAdmin;if(!user){a.innerHTML='<button class="ghost" data-open-auth="login">Daxil ol</button><button class="primary" data-open-auth="register">Başla ↗</button>';return}a.innerHTML='<button class="userbtn" id="accountBtn"><span class="avatar">'+esc((user.user_metadata?.username||'U').slice(0,1).toUpperCase())+'</span> '+esc(user.user_metadata?.username||'Hesab')+'</button>'+(isAdmin?'<button class="ghost" id="adminToggle">Admin</button>':'')}
 let currentPage='home';
-function switchPage(page){if(page==='admin'&&!isAdmin)page='home';currentPage=page;document.querySelectorAll('[data-page-view]').forEach(el=>el.hidden=el.dataset.pageView!==page);document.querySelectorAll('#mainTabs [data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));if(page==='formulas')renderFormulaLibrary();if(page==='symbols')renderSymbolLegend();if(page==='questions')renderQuestionLibrary();if(page==='lab')renderMechanicsLab();if(page==='admin')renderAdmin();window.scrollTo({top:0,behavior:'smooth'});}
+function switchPage(page){if(page==='admin'&&!isAdmin)page='home';currentPage=page;document.querySelectorAll('[data-page-view]').forEach(el=>el.hidden=el.dataset.pageView!==page);document.querySelectorAll('#mainTabs [data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));if(page==='formulas')renderFormulaLibrary();if(page==='symbols')renderSymbolLegend();if(page==='questions')renderQuestionLibrary();if(page==='lab')renderMechanicsLab();if(page==='arena')renderArena();if(page==='admin')renderAdmin();window.scrollTo({top:0,behavior:'smooth'});}
 function renderFormulaLibrary(){const q=low($('formulaQ')?.value||'');const grouped=T.map((t,i)=>({t,i,items:F.filter(f=>String(f.topic_id)===String(t.id)&&low((f.formula||'')+' '+(f.name||'')+' '+(f.note||'')).includes(q))})).filter(x=>x.items.length);$('formulaTopicGrid').innerHTML=grouped.length?grouped.map(x=>{const p=iconFor(x.i);return '<button class="topic-card" data-topic="'+esc(x.t.id)+'" style="--glow:'+p[0]+';--tint:'+p[1]+'"><div class="topic-top"><span class="topic-icon">'+p[2]+'</span><span class="topic-count">'+x.items.length+' DÜSTUR</span></div><div><h3>'+esc(x.t.name)+'</h3><p>'+x.items.slice(0,2).map(f=>esc(f.formula)).join(' · ')+'</p></div><div class="topic-bottom"><span>Formullara bax</span><span class="arrow">↗</span></div></button>'}).join(''):'<div class="empty">Uyğun formula tapılmadı.</div>';}
 function renderCatalog(){
  const query=low($('q').value.trim()),grid=$('topicGrid');
@@ -296,7 +357,12 @@ function renderQuestionLibrary(){
 function renderQuiz(){
  const stage=$('quizStage'),items=quizPool,topic=quizTopic==='mixed'?null:T.find(x=>String(x.id)===String(quizTopic));
  if(!items.length){stage.innerHTML='<div class="quiz-shell"><h2>Bu seçimdə sual yoxdur.</h2><button class="ghost" data-quiz-back>← Mövzulara qayıt</button></div>';return}
- if(quizIndex>=items.length){const percent=Math.round(quizScore/items.length*100);stage.innerHTML='<div class="quiz-shell"><div class="kicker">SINAQ TAMAMLANDI</div><h2>Nəticən: '+quizScore+' / '+items.length+'</h2><p class="hero-copy">Düzgün cavab faizi: '+percent+'%</p><div class="quiz-explain">'+(percent>=80?'Əla nəticə! Bu mövzuları yaxşı mənimsəmisən.':percent>=50?'Yaxşı cəhddir. Səhv etdiyin sualların izahlarını təkrar et.':'Mövzuları yenidən oxu və təkrar sınaqdan keç.')+'</div><div class="quiz-actions"><button class="ghost" data-quiz-back>← Mövzulara qayıt</button><button class="primary" data-quiz-restart>Yenidən həll et ↻</button></div></div>';return}
+ if(quizIndex>=items.length){
+  if(user&&!quizRewardSent&&!quizRewardPending&&quizAnswers.length){quizRewardPending=true;saveQuizRewards()}
+  const percent=Math.round(quizScore/items.length*100);
+  const reward=quizRewardPending?'<div class="quiz-explain">🏅 Xallar hesablanır...</div>':quizRewardData?'<div class="quiz-explain"><b>+'+quizRewardData.points_earned+' xal qazandın!</b><br>Bu testdə '+quizRewardData.correct+' düzgün cavabın var. Xal yalnız ilk dəfə düzgün cavablandırdığın suallara verilir. Hazırkı balans: '+quizRewardData.points+' xal.</div>':!user?'<div class="quiz-explain">Xal toplamaq üçün hesabına daxil ol.</div>':quizRewardError?'<div class="quiz-explain">'+esc(quizRewardError)+' <button class="ghost" data-quiz-reward-retry>Təkrar yoxla</button></div>':'';
+  stage.innerHTML='<div class="quiz-shell"><div class="kicker">SINAQ TAMAMLANDI</div><h2>Nəticən: '+quizScore+' / '+items.length+'</h2><p class="hero-copy">Düzgün cavab faizi: '+percent+'%</p><div class="quiz-explain">'+(percent>=80?'Əla nəticə! Bu mövzuları yaxşı mənimsəmisən.':percent>=50?'Yaxşı cəhddir. Səhv etdiyin sualların izahlarını təkrar et.':'Mövzuları yenidən oxu və təkrar sınaqdan keç.')+'</div>'+reward+'<div class="quiz-actions"><button class="ghost" data-quiz-back>← Mövzulara qayıt</button><button class="primary" data-quiz-restart>Yenidən həll et ↻</button></div></div>';return
+ }
  const x=items[quizIndex];let opts=[];try{opts=Array.isArray(x.options)?x.options:JSON.parse(x.options||'[]')}catch(e){opts=[]}
  const answer=Number(x.answer_index);
  stage.innerHTML='<div class="backline"><button class="backbtn" data-quiz-back>← Bütün suallar</button></div><div class="quiz-shell"><div class="quiz-top"><span>'+esc(topic?.name||(quizTopic==='mixed'?'Qarışıq fizika sınağı':'Fizika'))+'</span><span>Sual '+(quizIndex+1)+' / '+items.length+'</span><span>'+esc(x.difficulty||'orta').toLocaleUpperCase('az-AZ')+'</span></div><div style="height:5px;background:#ffffff12;border-radius:9px;margin-top:13px"><div style="height:5px;width:'+((quizIndex+1)/items.length*100)+'%;background:linear-gradient(90deg,#718eff,#5ce1d2);border-radius:9px"></div></div><div class="quiz-question">'+esc(x.question)+'</div><div class="answer-list">'+opts.map((o,i)=>'<button type="button" class="answer-option '+(quizPicked!==null?(i===answer?'correct':i===quizPicked?'wrong':''):'')+'" data-answer="'+i+'" '+(quizPicked!==null?'disabled':'')+'><b>'+String.fromCharCode(65+i)+'.</b> '+esc(o)+'</button>').join('')+'</div>'+(quizPicked!==null?'<div class="quiz-explain"><b>'+(quizPicked===answer?'✓ Düzgün cavab!':'✕ Düzgün cavab: '+String.fromCharCode(65+answer))+'</b><div style="margin-top:6px">'+esc(x.explanation||'İzah əlavə edilməyib.')+'</div></div>':'')+'<div class="quiz-actions"><span class="admin-hint">Düzgün cavab: '+quizScore+'</span>'+(quizPicked!==null?'<button class="primary" data-quiz-next>'+(quizIndex===items.length-1?'Nəticəni göstər':'Növbəti sual →')+'</button>':'<span class="admin-hint">Cavab variantını seç</span>')+'</div></div>';
@@ -356,6 +422,67 @@ async function loadAdminLogs(){
  const data=await adminCall({action:'list_logs'});const el=$('adminLogs');if(!el||!data)return;
  el.innerHTML=(data.logs||[]).length?data.logs.map(x=>'<div class="admin-log"><small>'+new Date(x.created_at).toLocaleString('az-AZ')+'</small><strong>'+esc(x.action)+'</strong><small>'+esc(x.target_user_id||'Sistem')+'</small></div>').join(''):'Hələ admin əməliyyatı qeydə alınmayıb.';
 }
+
+function avatarCost(id){return id===1?0:40+((id-2)%5)*20}
+function avatarLook(id){return AVATARS[id-1]||AVATARS[0]}
+function avatarHTML(id,small=false){const a=avatarLook(id),n=id;return '<div class="avatar-orb '+(small?'small':'')+'" style="--avatar-a:'+['#177b9b','#2256a1','#6a3eaa','#9d477e','#24765f'][n%5]+';--avatar-b:'+['#6538a9','#0b7f92','#9e4b6c','#375ca5','#99652b'][n%5]+'">'+a[0]+'</div>'}
+function arenaNotice(message){const el=$('arenaNotice');if(el){el.textContent=message;el.classList.add('show')}}
+async function loadArenaData(){
+ if(!user)return;
+ const username=user.user_metadata?.username||'player';
+ const init=await db.rpc('get_or_create_player_profile',{p_username:username});
+ if(init.error)throw init.error;
+ const [profile,inventory,leaders,ongoing]=await Promise.all([
+  db.from('player_profiles').select('*').eq('user_id',user.id).single(),
+  db.from('player_avatar_inventory').select('avatar_id').eq('user_id',user.id),
+  db.from('player_profiles').select('user_id,username,avatar_id,points,wins').order('points',{ascending:false}).order('xp',{ascending:false}).limit(10),
+  db.from('duel_matches').select('id,status,created_at').or('player1_id.eq.'+user.id+',player2_id.eq.'+user.id).in('status',['waiting','active']).order('created_at',{ascending:false}).limit(1)
+ ]);
+ if(profile.error)throw profile.error;if(inventory.error)throw inventory.error;if(leaders.error)throw leaders.error;
+ arenaProfile=profile.data;arenaInventory=new Set((inventory.data||[]).map(x=>Number(x.avatar_id)));arenaLeaderboard=leaders.data||[];
+ activeDuelId=ongoing.data?.[0]?.id||null;
+}
+function renderArena(){
+ const root=$('arenaContent');if(!root)return;
+ if(!user){root.innerHTML='<div class="arena-panel arena-empty"><div style="font-size:42px">🪐</div><h3>Oyun arenasına qoşul</h3><p class="arena-sub">Avatar toplamaq, xal qazanmaq və digər oyunçularla duel etmək üçün hesabına daxil ol.</p><button class="primary" data-open-auth="login">Daxil ol</button> <button class="ghost" data-open-auth="register">Qeydiyyatdan keç</button></div>';stopDuelPolling();return}
+ if(arenaLoading)return;arenaLoading=true;root.innerHTML='<div class="arena-loading">Profilin və oyun statistikaların yüklənir...</div>';
+ loadArenaData().then(()=>{
+  const current=arenaProfile;
+  const shop=AVATARS.map((a,i)=>{const id=i+1,owned=arenaInventory.has(id),selected=Number(current.avatar_id)===id,cost=avatarCost(id);return '<div class="avatar-item '+(selected?'selected':'')+'"><div class="avatar-art" style="--avatar-a:'+['#126b86','#3450a1','#75459d','#a24c78','#24745b'][i%5]+';--avatar-b:'+['#6940a7','#178c92','#ad6470','#395ca8','#9b762f'][i%5]+'">'+a[0]+'</div><b>'+a[1]+'</b><small>'+(owned?(selected?'Aktiv avatar':'Kolleksiyanda'):cost+' xal')+'</small><button '+(selected||(!owned&&current.points<cost)?'disabled':'')+' data-'+(owned?'avatar-select':'avatar-buy')+'="'+id+'">'+(selected?'Seçilib':owned?'Seç':'Al · '+cost)+'</button></div>'}).join('');
+  const board=arenaLeaderboard.length?arenaLeaderboard.map((p,i)=>'<div class="leader-row"><span class="leader-rank">'+(i===0?'👑':i+1)+'</span>'+avatarHTML(p.avatar_id,true)+'<div><b>'+esc(p.username)+'</b><small>'+p.wins+' qələbə</small></div><strong class="leader-points">'+p.points+' xal</strong></div>').join(''):'<div class="arena-empty">Liderlər siyahısı hələ boşdur.</div>';
+  root.innerHTML='<div class="arena-notice" id="arenaNotice"></div><div class="arena-profile"><div class="arena-profile-main">'+avatarHTML(current.avatar_id)+'<div><div class="kicker">OYUNÇU PROFİLİ</div><h3>'+esc(current.username)+'</h3><p>PHYSICA oyunçusu · '+(current.wins+current.losses)+' duel</p></div></div><div class="arena-stats"><div class="arena-stat"><strong>'+current.points+'</strong><span>TOPLAM XAL</span></div><div class="arena-stat"><strong>'+current.xp+'</strong><span>XP</span></div><div class="arena-stat"><strong>'+current.wins+'</strong><span>QƏLƏBƏ</span></div></div></div><div class="arena-grid"><div><div class="arena-panel"><h3>Avatar kolleksiyası</h3><p class="arena-sub">Düzgün cavablar ver, xal topla və 30 fərqli avatardan istədiyini aç. Başlanğıc avatar pulsuzdur.</p><div class="avatar-shop">'+shop+'</div></div><div class="duel-card"><div class="kicker">1 VS 1 · ONLAYN</div><h3>Duellə biliklərini sübut et</h3><p>Rəqib tapılır, hər iki oyunçu eyni 5 fizika sualına cavab verir. Daha çox düzgün cavab verən qalib gəlir.</p><button class="primary" data-duel-find>⚔ Rəqib tap və duelə başla</button><div id="duelStage"></div></div></div><aside><div class="arena-panel"><h3>🏆 Liderlər cədvəli</h3><p class="arena-sub">Ən çox xal toplayan oyunçular.</p><div class="arena-leaderboard">'+board+'</div></div><div class="arena-panel"><h3>Necə xal qazanılır?</h3><p class="arena-sub">Hər yeni sualı ilk dəfə düzgün cavablandıranda <b>+5 xal</b> və <b>+5 XP</b>. Duel qələbəsi <b>+25 xal</b>, məğlubiyyət də iştirak mükafatı verir.</p></div></aside></div>';
+  if(activeDuelId){pollDuelOnce();startDuelPolling()}
+ }).catch(e=>{root.innerHTML='<div class="arena-empty">Arena yüklənmədi: '+esc(e.message||e)+'</div>';}).finally(()=>{arenaLoading=false});
+}
+function stopDuelPolling(){if(duelPollTimer){clearInterval(duelPollTimer);duelPollTimer=null}}
+function startDuelPolling(){stopDuelPolling();duelPollTimer=setInterval(()=>{if(currentPage==='arena'&&activeDuelId)pollDuelOnce()},1800)}
+async function pollDuelOnce(){
+ if(!activeDuelId)return;
+ const {data,error:e}=await db.rpc('duel_get_state',{p_match_id:activeDuelId});
+ if(e){arenaNotice('Duel statusunu yeniləmək olmadı: '+e.message);return}
+ duelLastState=data;renderDuelState(data);
+ if(data.status==='completed'||data.status==='cancelled'){stopDuelPolling();if(data.status==='completed'){const {data:p}=await db.from('player_profiles').select('*').eq('user_id',user.id).single();if(p)arenaProfile=p}}
+}
+function renderDuelState(d){
+ const stage=$('duelStage');if(!stage)return;
+ if(d.status==='waiting'){stage.innerHTML='<div class="duel-status">🔎 Rəqib axtarılır... Bu pəncərəni açıq saxla. Başqa oyunçu qoşulan kimi duel başlayacaq.<div style="margin-top:10px"><button class="ghost" data-duel-cancel>Gözləməni dayandır</button></div></div>';return}
+ const opponent=d.opponent_username||'Rəqib';
+ const versus='<div class="duel-versus"><div class="duel-player">'+avatarHTML(arenaProfile?.avatar_id||1)+'<b>Sən</b><div class="duel-score">'+d.my_score+'</div></div><div style="font:700 16px Space Grotesk;color:var(--muted)">VS</div><div class="duel-player">'+avatarHTML(d.opponent_avatar_id||1)+'<b>'+esc(opponent)+'</b><div class="duel-score">'+d.opponent_score+'</div></div></div>';
+ if(d.status==='completed'){const outcome=!d.winner_id?'Heç-heçə!':d.winner_id===user.id?'QƏLƏBƏ! Sən qalib gəldin!':'Bu dəfə rəqib qalib gəldi.';stage.innerHTML='<div class="duel-status">'+versus+'<h3>'+outcome+'</h3><p>5 sual tamamlandı. Nəticə və mükafatlar profilinə yazıldı.</p><button class="primary" data-duel-find>Yenidən duel et ↗</button></div>';activeDuelId=null;return}
+ const q=d.question;if(!q){stage.innerHTML='<div class="duel-status">'+versus+'Sual yüklənir...</div>';return}
+ let opts=[];try{opts=Array.isArray(q.options)?q.options:JSON.parse(q.options||'[]')}catch{}
+ stage.innerHTML='<div class="duel-status">'+versus+'<div class="quiz-top"><span>RAUND '+d.round_index+' / '+d.total_rounds+'</span><span>'+(d.my_answered?'Cavabın qeydə alındı':'Cavabını seç')+'</span><span>'+(d.opponent_answered?'Rəqib cavab verdi':'Rəqib düşünür...')+'</span></div><div class="duel-question">'+esc(q.question)+'</div><div class="duel-options">'+opts.map((o,i)=>'<button type="button" data-duel-answer="'+i+'" '+(d.my_answered?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join('')+'</div>'+(d.my_answered?'<p style="margin:12px 0 0;color:var(--theme-accent)">✓ Cavab göndərildi. Rəqibin cavabı gözlənilir.</p>':'')+'</div>';
+}
+async function saveQuizRewards(){
+ try{
+  const {data,error:e}=await db.rpc('submit_quiz_rewards',{p_answers:quizAnswers});
+  quizRewardPending=false;
+  if(e)throw e;
+  if(!data?.ok)throw new Error(data?.error||'Xal hesablanmadı.');
+  quizRewardData=data;quizRewardSent=true;quizRewardError='';
+ }catch(e){quizRewardPending=false;quizRewardError='Xal yazılmadı: '+(e.message||e)}
+ if(quizIndex>=quizPool.length)renderQuiz();
+}
 async function load(){
  renderAuth();renderTop();
  const [t,f,l,q]=await Promise.all([db.from('topics').select('*').order('id'),db.from('formulas').select('*').order('id'),db.from('lessons').select('*').order('sort_order'),db.from('questions').select('*').order('id')]);
@@ -373,6 +500,22 @@ document.addEventListener('click',async ev=>{
  if(b.id==='accountBtn'){openAuth('login');renderAuth();return}
  if(b.id==='adminToggle'){switchPage('admin');return}
  if(b.dataset.page){switchPage(b.dataset.page);return}
+ if(b.hasAttribute('data-avatar-buy')){
+  if(!user)return openAuth('login');const id=Number(b.getAttribute('data-avatar-buy'));const {data,error:e}=await db.rpc('buy_player_avatar',{p_avatar_id:id});if(e){arenaNotice(e.message);return}if(!data?.ok){arenaNotice(data?.error||'Avatar alınmadı.');return}await renderArena();return
+ }
+ if(b.hasAttribute('data-avatar-select')){
+  const id=Number(b.getAttribute('data-avatar-select'));const {error:e}=await db.rpc('select_player_avatar',{p_avatar_id:id});if(e){arenaNotice(e.message);return}await renderArena();return
+ }
+ if(b.hasAttribute('data-duel-find')){
+  if(!user)return openAuth('login');const {data,error:e}=await db.rpc('duel_find_match',{p_username:user.user_metadata?.username||'player'});if(e){arenaNotice(e.message);return}activeDuelId=data.match_id;await pollDuelOnce();if(activeDuelId)startDuelPolling();return
+ }
+ if(b.hasAttribute('data-duel-cancel')){
+  if(!activeDuelId)return;const {error:e}=await db.rpc('duel_cancel_waiting',{p_match_id:activeDuelId});if(e){arenaNotice(e.message);return}stopDuelPolling();activeDuelId=null;const stage=$('duelStage');if(stage)stage.innerHTML='<div class="duel-status">Duel axtarışı dayandırıldı.</div>';return
+ }
+ if(b.dataset.duelAnswer!==undefined){
+  if(!activeDuelId)return;const {data,error:e}=await db.rpc('duel_submit_answer',{p_match_id:activeDuelId,p_answer_index:Number(b.dataset.duelAnswer)});if(e){arenaNotice(e.message);return}await pollDuelOnce();return
+ }
+ if(b.hasAttribute('data-quiz-reward-retry')){quizRewardError='';quizRewardPending=true;saveQuizRewards();renderQuiz();return}
  if(b.dataset.adminTab){adminTab=b.dataset.adminTab;renderAdmin();if(adminTab==='users')await loadAdminUsers(1);if(adminTab==='overview')await loadAdminUsers(1,false);return}
  if(b.dataset.adminPage){await loadAdminUsers(adminPage+(b.dataset.adminPage==='next'?1:-1));return}
  if(b.dataset.userAction){
@@ -383,12 +526,12 @@ document.addEventListener('click',async ev=>{
   if(action==='delete'){if(!confirm('Bu hesab tamamilə silinsin? Bu əməliyyat geri qaytarılmır.'))return;const r=await adminCall({action:'delete_user',user_id:id});if(r)await loadAdminUsers(adminPage)}
   return
  }
- if(b.hasAttribute('data-quiz-topic')){const topicId=b.getAttribute('data-quiz-topic');quizTopic=topicId;quizPool=shuffleItems(Q.filter(x=>String(x.topic_id)===String(topicId)));quizIndex=0;quizPicked=null;quizScore=0;switchPage('questions');renderQuestionLibrary();$('quizStage')?.scrollIntoView({behavior:'smooth',block:'start'});return}
- if(b.hasAttribute('data-quiz-mixed')){quizTopic='mixed';quizPool=shuffleItems(Q).slice(0,Math.min(20,Q.length));quizIndex=0;quizPicked=null;quizScore=0;switchPage('questions');renderQuestionLibrary();$('quizStage')?.scrollIntoView({behavior:'smooth',block:'start'});return}
- if(b.dataset.answer!==undefined&&quizPicked===null){const x=quizPool[quizIndex];if(!x)return;quizPicked=Number(b.dataset.answer);if(quizPicked===Number(x.answer_index))quizScore++;renderQuiz();return}
+ if(b.hasAttribute('data-quiz-topic')){const topicId=b.getAttribute('data-quiz-topic');quizTopic=topicId;quizPool=shuffleItems(Q.filter(x=>String(x.topic_id)===String(topicId)));quizIndex=0;quizPicked=null;quizScore=0;quizAnswers=[];quizRewardPending=false;quizRewardSent=false;quizRewardData=null;quizRewardError='';switchPage('questions');renderQuestionLibrary();$('quizStage')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(b.hasAttribute('data-quiz-mixed')){quizTopic='mixed';quizPool=shuffleItems(Q).slice(0,Math.min(20,Q.length));quizIndex=0;quizPicked=null;quizScore=0;quizAnswers=[];quizRewardPending=false;quizRewardSent=false;quizRewardData=null;quizRewardError='';switchPage('questions');renderQuestionLibrary();$('quizStage')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(b.dataset.answer!==undefined&&quizPicked===null){const x=quizPool[quizIndex];if(!x)return;quizPicked=Number(b.dataset.answer);quizAnswers.push({question_id:Number(x.id),answer_index:quizPicked});if(quizPicked===Number(x.answer_index))quizScore++;renderQuiz();return}
  if(b.hasAttribute('data-quiz-next')){quizIndex++;quizPicked=null;renderQuiz();return}
  if(b.hasAttribute('data-quiz-back')){quizTopic=null;quizPool=[];quizIndex=0;quizPicked=null;renderQuestionLibrary();return}
- if(b.hasAttribute('data-quiz-restart')){quizPool=quizTopic==='mixed'?shuffleItems(Q).slice(0,Math.min(20,Q.length)):shuffleItems(Q.filter(x=>String(x.topic_id)===String(quizTopic)));quizIndex=0;quizPicked=null;quizScore=0;renderQuiz();return}
+ if(b.hasAttribute('data-quiz-restart')){quizPool=quizTopic==='mixed'?shuffleItems(Q).slice(0,Math.min(20,Q.length)):shuffleItems(Q.filter(x=>String(x.topic_id)===String(quizTopic)));quizIndex=0;quizPicked=null;quizScore=0;quizAnswers=[];quizRewardPending=false;quizRewardSent=false;quizRewardData=null;quizRewardError='';renderQuiz();return}
  if(b.dataset.lessonLevel){lessonLevel=b.dataset.lessonLevel;renderDetail();return}
  if(b.dataset.topic!==undefined){selected=b.dataset.topic;$('q').value='';switchPage('learn');renderDetail();return}
  if(b.id==='backBtn'){selected=null;renderDetail();return}
